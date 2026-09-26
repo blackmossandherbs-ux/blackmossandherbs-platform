@@ -21,3 +21,8 @@ targets:
         DEVELOPMENT_TEAM: "CC9Q9BH5NT"
         CODE_SIGN_STYLE: Automatic
         INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
+    info:
+      path: Generated/Info.plist
+      properties:
+        CFBundleURLTypes:
+          - CFBundleURLSchemes: [blackmossherbs]

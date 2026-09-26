@@ -106,7 +106,6 @@ struct SplashView: View {
             }
         }
         .onAppear {
-            withAnimation(.easeInOut(duration: 1.5).repeatForever(autoreverses: false)) {}
             withAnimation(.easeOut(duration: 1.0).delay(0.5)) {
                 isAnimating = true
             }

@@ -217,6 +217,7 @@ struct CheckoutLineItem: Codable {
 
 struct CheckoutRequest: Codable {
     let items: [CheckoutLineItem]
+    let client: String
 }
 
 struct CheckoutResponse: Codable {

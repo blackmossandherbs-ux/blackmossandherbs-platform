@@ -33,6 +33,7 @@ export async function POST(req: NextRequest) {
     try {
         const body = await req.json()
         const lines: CheckoutLine[] = Array.isArray(body?.items) ? body.items : []
+        const isMobileClient = body?.client === 'ios'
 
         if (lines.length === 0) {
             return NextResponse.json({ error: 'Cart is empty.' }, { status: 400 })
@@ -80,8 +81,8 @@ export async function POST(req: NextRequest) {
             shipping_address_collection: { allowed_countries: ['GB', 'US', 'CA', 'IE', 'FR', 'DE'] },
             customer_email: session_.user.email ?? undefined,
             metadata: { type: 'ORDER', userId },
-            success_url: `${origin}/dashboard?checkout=success`,
-            cancel_url: `${origin}/cart?checkout=cancelled`,
+            success_url: isMobileClient ? 'blackmossherbs://checkout-success' : `${origin}/dashboard?checkout=success`,
+            cancel_url: isMobileClient ? 'blackmossherbs://checkout-cancelled' : `${origin}/cart?checkout=cancelled`,
         })
 
         return NextResponse.json({ url: session.url })

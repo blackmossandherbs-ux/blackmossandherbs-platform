@@ -15,6 +15,11 @@ final class AccountStore: ObservableObject {
         errorMessage = nil
         do {
             account = try await APIService.shared.fetchAccount()
+        } catch APIError.unauthorized {
+            // Stale/invalid token — sign out so the UI falls back to the
+            // normal signed-out state instead of a dead-end error message.
+            APIService.shared.signOut()
+            account = nil
         } catch {
             errorMessage = error.localizedDescription
         }
@@ -28,8 +33,6 @@ struct ProfileView: View {
     @ObservedObject private var cart = CartManager.shared
     @StateObject private var store = AccountStore.shared
     @State private var showAuth = false
-    @State private var showShareSheet = false
-    @State private var shareText = ""
 
     private var isSignedIn: Bool { APIService.shared.isSignedIn }
 
@@ -60,9 +63,14 @@ struct ProfileView: View {
                             } else if store.isLoading {
                                 ProgressView().frame(maxWidth: .infinity).padding(.vertical, 60)
                             } else {
-                                Text(store.errorMessage ?? "Couldn't load your account.")
-                                    .foregroundColor(Theme.textMuted)
-                                    .padding(.horizontal, 24)
+                                VStack(alignment: .leading, spacing: 10) {
+                                    Text(store.errorMessage ?? "Couldn't load your account.")
+                                        .foregroundColor(Theme.textMuted)
+                                    Button(action: { Task { await store.refresh() } }) {
+                                        Text("RETRY").font(.caption).fontWeight(.bold).foregroundColor(Theme.secondary)
+                                    }
+                                }
+                                .padding(.horizontal, 24)
                             }
                         } else {
                             signedOutContent
@@ -70,6 +78,13 @@ struct ProfileView: View {
 
                         VStack(spacing: 16) {
                             SettingsRow(title: "Your Bag (\(cart.count))", icon: "bag", destination: AnyView(CartView()))
+                            SettingsRow(title: "Contact Support", icon: "envelope") {
+                                if let url = URL(string: "mailto:support@blackmossandherbs.com") {
+                                    UIApplication.shared.open(url)
+                                }
+                            }
+                            SettingsRow(title: "Privacy Policy", icon: "hand.raised", destination: AnyView(LegalWebView(path: "/legal/privacy", title: "Privacy Policy")))
+                            SettingsRow(title: "Terms of Service", icon: "doc.text", destination: AnyView(LegalWebView(path: "/legal/terms", title: "Terms of Service")))
                         }
                         .padding(.horizontal, 24)
 
@@ -77,6 +92,7 @@ struct ProfileView: View {
                             Button(action: {
                                 APIService.shared.signOut()
                                 store.clear()
+                                cart.clear()
                             }) {
                                 Text("SIGN OUT")
                                     .font(.caption).fontWeight(.bold).tracking(2)
@@ -106,9 +122,6 @@ struct ProfileView: View {
                 showAuth = false
                 Task { await store.refresh() }
             })
-        }
-        .sheet(isPresented: $showShareSheet) {
-            ActivityShareSheet(items: [shareText])
         }
     }
 
@@ -176,6 +189,7 @@ struct AccountHeaderCard: View {
     @State private var photoItem: PhotosPickerItem?
     @State private var isUploadingPhoto = false
     @State private var showEditSheet = false
+    @State private var photoError: String?
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
@@ -230,13 +244,24 @@ struct AccountHeaderCard: View {
             guard let newItem else { return }
             Task {
                 isUploadingPhoto = true
-                if let data = try? await newItem.loadTransferable(type: Data.self) {
+                photoError = nil
+                do {
+                    guard let data = try await newItem.loadTransferable(type: Data.self) else {
+                        throw APIError.decoding
+                    }
                     let base64 = "data:image/jpeg;base64,\(data.base64EncodedString())"
-                    try? await APIService.shared.updateProfile(.init(image: base64))
+                    try await APIService.shared.updateProfile(.init(image: base64))
                     onUpdated()
+                } catch {
+                    photoError = error.localizedDescription
                 }
                 isUploadingPhoto = false
             }
+        }
+        .alert("Couldn't update photo", isPresented: Binding(get: { photoError != nil }, set: { if !$0 { photoError = nil } })) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text(photoError ?? "")
         }
         .sheet(isPresented: $showEditSheet) {
             EditProfileView(account: account, onSaved: {
@@ -413,38 +438,81 @@ struct ConsultationHistoryView: View {
 }
 
 struct SecurityView: View {
+    @Environment(\.dismiss) private var dismiss
     @State private var currentPassword = ""
     @State private var newPassword = ""
     @State private var isSaving = false
     @State private var message: String?
     @State private var isError = false
 
+    @State private var showDeleteConfirm = false
+    @State private var deletePassword = ""
+    @State private var isDeleting = false
+    @State private var deleteError: String?
+    @State private var didDeleteAccount = false
+
     var body: some View {
         ScrollView {
-            VStack(spacing: 16) {
-                LabeledField(label: "CURRENT PASSWORD") { SecureField("Current password", text: $currentPassword) }
-                LabeledField(label: "NEW PASSWORD") { SecureField("At least 8 characters", text: $newPassword) }
-                if let message {
-                    Text(message).font(.caption).foregroundColor(isError ? .red : Theme.secondary)
-                }
-                Button(action: save) {
-                    HStack {
-                        if isSaving { ProgressView().tint(Theme.background) } else {
-                            Text("UPDATE PASSWORD").font(.system(size: 14, weight: .bold)).tracking(2)
-                        }
+            VStack(alignment: .leading, spacing: 32) {
+                VStack(spacing: 16) {
+                    LabeledField(label: "CURRENT PASSWORD") { SecureField("Current password", text: $currentPassword) }
+                    LabeledField(label: "NEW PASSWORD") { SecureField("At least 8 characters", text: $newPassword) }
+                    if let message {
+                        Text(message).font(.caption).foregroundColor(isError ? .red : Theme.secondary)
                     }
-                    .foregroundColor(Theme.background)
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 16)
-                    .background(Theme.secondary)
-                    .clipShape(Capsule())
+                    Button(action: save) {
+                        HStack {
+                            if isSaving { ProgressView().tint(Theme.background) } else {
+                                Text("UPDATE PASSWORD").font(.system(size: 14, weight: .bold)).tracking(2)
+                            }
+                        }
+                        .foregroundColor(Theme.background)
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 16)
+                        .background(Theme.secondary)
+                        .clipShape(Capsule())
+                    }
+                    .disabled(isSaving || currentPassword.isEmpty || newPassword.count < 8)
                 }
-                .disabled(isSaving || currentPassword.isEmpty || newPassword.count < 8)
+
+                VStack(alignment: .leading, spacing: 12) {
+                    Text("DELETE ACCOUNT").font(.caption2).fontWeight(.bold).tracking(2).foregroundColor(Theme.textMuted)
+                    Text("Permanently deletes your account, orders, consultations, and wellness profile. This can't be undone.")
+                        .font(.caption2).foregroundColor(Theme.textMuted)
+                    LabeledField(label: "CONFIRM PASSWORD") { SecureField("Password", text: $deletePassword) }
+                    if let deleteError {
+                        Text(deleteError).font(.caption).foregroundColor(.red)
+                    }
+                    Button(action: { showDeleteConfirm = true }) {
+                        HStack {
+                            if isDeleting { ProgressView().tint(.white) } else {
+                                Text("DELETE MY ACCOUNT").font(.system(size: 14, weight: .bold)).tracking(2)
+                            }
+                        }
+                        .foregroundColor(.white)
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 16)
+                        .background(Color.red.opacity(0.85))
+                        .clipShape(Capsule())
+                    }
+                    .disabled(isDeleting || deletePassword.isEmpty)
+                }
             }
             .padding(24)
         }
         .background(Theme.background.ignoresSafeArea())
         .navigationTitle("Security")
+        .alert("Delete your account?", isPresented: $showDeleteConfirm) {
+            Button("Delete", role: .destructive) { deleteAccount() }
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text("This permanently deletes your account and all associated data. This can't be undone.")
+        }
+        .alert("Account deleted", isPresented: $didDeleteAccount) {
+            Button("OK", role: .cancel) { dismiss() }
+        } message: {
+            Text("Your account has been deleted.")
+        }
     }
 
     private func save() {
@@ -462,6 +530,41 @@ struct SecurityView: View {
                 await MainActor.run { isSaving = false; isError = true; message = error.localizedDescription }
             }
         }
+    }
+
+    private func deleteAccount() {
+        isDeleting = true
+        deleteError = nil
+        Task {
+            do {
+                try await APIService.shared.deleteAccount(password: deletePassword)
+                await MainActor.run {
+                    isDeleting = false
+                    CartManager.shared.clear()
+                    AccountStore.shared.clear()
+                    didDeleteAccount = true
+                }
+            } catch {
+                await MainActor.run { isDeleting = false; deleteError = error.localizedDescription }
+            }
+        }
+    }
+}
+
+/// Minimal in-app browser for legal pages, backed by the web platform's own
+/// /legal/privacy and /legal/terms routes rather than duplicating their text.
+struct LegalWebView: View {
+    let path: String
+    let title: String
+
+    var body: some View {
+        Group {
+            if let url = URL(string: "https://www.blackmossandherbs.com\(path)") {
+                SafariView(url: url)
+            }
+        }
+        .navigationTitle(title)
+        .navigationBarTitleDisplayMode(.inline)
     }
 }
 

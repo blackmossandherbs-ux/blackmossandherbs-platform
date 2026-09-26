@@ -5,6 +5,7 @@ enum APIError: LocalizedError {
     case server(String)
     case unauthorized
     case decoding
+    case network
 
     var errorDescription: String? {
         switch self {
@@ -12,6 +13,7 @@ enum APIError: LocalizedError {
         case .server(let message): return message
         case .unauthorized: return "Please sign in to continue."
         case .decoding: return "We couldn't read the server's response."
+        case .network: return "Couldn't reach the server. Check your connection and try again."
         }
     }
 }
@@ -70,7 +72,13 @@ final class APIService {
             request.httpBody = try JSONEncoder().encode(AnyEncodable(body))
         }
 
-        let (data, response) = try await URLSession.shared.data(for: request)
+        let data: Data
+        let response: URLResponse
+        do {
+            (data, response) = try await URLSession.shared.data(for: request)
+        } catch {
+            throw APIError.network
+        }
         guard let httpResponse = response as? HTTPURLResponse else { throw APIError.decoding }
 
         if httpResponse.statusCode == 401 {
@@ -139,6 +147,19 @@ final class APIService {
         )
     }
 
+    /// Required by App Store Review Guideline 5.1.1(v) for any app that
+    /// supports account creation. Signs the user out locally on success.
+    func deleteAccount(password: String?) async throws {
+        struct Ack: Codable { let success: Bool }
+        struct Body: Encodable { let password: String? }
+        let _: Ack = try await request(
+            path: "/user/profile", method: "DELETE",
+            body: Body(password: password),
+            authenticated: true
+        )
+        signOut()
+    }
+
     // MARK: - Wellness / biological profile
 
     func getWellnessProfile() async throws -> BiologicalProfile? {
@@ -170,7 +191,7 @@ final class APIService {
     func startCheckout(items: [CheckoutLineItem]) async throws -> URL {
         let response: CheckoutResponse = try await request(
             path: "/checkout", method: "POST",
-            body: CheckoutRequest(items: items), authenticated: true
+            body: CheckoutRequest(items: items, client: "ios"), authenticated: true
         )
         guard let url = URL(string: response.url) else { throw APIError.badURL }
         return url
