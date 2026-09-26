@@ -26,8 +26,18 @@ final class APIService {
     private let tokenKey = "authToken"
     private let userKey = "authUser"
 
+    init() {
+        // One-time migration: the auth token used to live in UserDefaults.
+        // Move any existing token into the Keychain so signed-in users
+        // aren't logged out by this change, then scrub the plaintext copy.
+        if let legacyToken = defaults.string(forKey: tokenKey) {
+            KeychainService.set(legacyToken, forKey: tokenKey)
+            defaults.removeObject(forKey: tokenKey)
+        }
+    }
+
     var token: String? {
-        defaults.string(forKey: tokenKey)
+        KeychainService.get(tokenKey)
     }
 
     var currentUser: AuthUser? {
@@ -38,12 +48,12 @@ final class APIService {
     var isSignedIn: Bool { token != nil }
 
     func signOut() {
-        defaults.removeObject(forKey: tokenKey)
+        KeychainService.remove(tokenKey)
         defaults.removeObject(forKey: userKey)
     }
 
     private func persist(_ auth: AuthResponse) {
-        defaults.set(auth.token, forKey: tokenKey)
+        KeychainService.set(auth.token, forKey: tokenKey)
         if let data = try? JSONEncoder().encode(auth.user) {
             defaults.set(data, forKey: userKey)
         }

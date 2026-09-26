@@ -24,6 +24,7 @@
 		BFDE74F0C76803843709AAD0 /* HealthBriefView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABEAC79192DA56DE8EAF58C3 /* HealthBriefView.swift */; };
 		DD2CC7EDBAAAEE64F0339459 /* BookingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C4FDA2FF28611FBB28F275F /* BookingView.swift */; };
 		EA17C6A96CF2525724B81E48 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0449B8C477FF45FB280A8901 /* ContentView.swift */; };
+		F112A03BE79E290BA4E89C50 /* KeychainService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 17C3DAAF09CF512F63E7A793 /* KeychainService.swift */; };
 		F15C5A82A209B8E4A7A21EC3 /* CartView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D14B7E1126067C08513F85C0 /* CartView.swift */; };
 		F26F218D23EDF5160D26BDA0 /* BlackMossHerbsApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = D97051E8E0B3B07F44C60CDF /* BlackMossHerbsApp.swift */; };
 /* End PBXBuildFile section */
@@ -31,6 +32,7 @@
 /* Begin PBXFileReference section */
 		0449B8C477FF45FB280A8901 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		086A89498EF19C9BDF7BB62A /* ProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileView.swift; sourceTree = "<group>"; };
+		17C3DAAF09CF512F63E7A793 /* KeychainService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainService.swift; sourceTree = "<group>"; };
 		18FB44C804D5005FDC0FECC6 /* JourneyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JourneyView.swift; sourceTree = "<group>"; };
 		273E5166CA5B02406DABAB9A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		2C4FDA2FF28611FBB28F275F /* BookingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BookingView.swift; sourceTree = "<group>"; };
@@ -68,6 +70,7 @@
 				93C9BF24C226D538C21860DF /* HealthSharingView.swift */,
 				E43FDB2B179D2246F873B456 /* HomeView.swift */,
 				18FB44C804D5005FDC0FECC6 /* JourneyView.swift */,
+				17C3DAAF09CF512F63E7A793 /* KeychainService.swift */,
 				A81D20AFC3E96EC11797D0F4 /* Models.swift */,
 				D23BD1D13D08556AE98ECD39 /* PrivacyInfo.xcprivacy */,
 				41CB800196D343919B7AEF89 /* ProductViews.swift */,
@@ -186,6 +189,7 @@
 				9A7B4BFCAE7E607B337EF179 /* HealthSharingView.swift in Sources */,
 				59C315018DCB2B3F344DAD99 /* HomeView.swift in Sources */,
 				021E60D32768528F7876448C /* JourneyView.swift in Sources */,
+				F112A03BE79E290BA4E89C50 /* KeychainService.swift in Sources */,
 				5D23F31FC04C1106376973FC /* Models.swift in Sources */,
 				95D14836311709E4943080A2 /* ProductViews.swift in Sources */,
 				2BD08D20FF6626AB54F1F973 /* ProfileView.swift in Sources */,
