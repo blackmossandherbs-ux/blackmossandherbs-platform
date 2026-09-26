@@ -53,10 +53,12 @@ struct CartView: View {
                                         Button(action: { cart.updateQuantity(item, quantity: item.quantity - 1) }) {
                                             Image(systemName: "minus.circle").foregroundColor(Theme.textMuted)
                                         }
+                                        .accessibilityLabel("Decrease quantity")
                                         Text("\(item.quantity)").foregroundColor(Theme.text)
                                         Button(action: { cart.updateQuantity(item, quantity: item.quantity + 1) }) {
                                             Image(systemName: "plus.circle").foregroundColor(Theme.textMuted)
                                         }
+                                        .accessibilityLabel("Increase quantity")
                                     }
                                     .padding(.top, 4)
                                 }
@@ -67,6 +69,7 @@ struct CartView: View {
                                     Image(systemName: "trash")
                                         .foregroundColor(Theme.textMuted)
                                 }
+                                .accessibilityLabel("Remove \(item.product.name) from cart")
                             }
                             .padding(16)
                             .background(Theme.surface)

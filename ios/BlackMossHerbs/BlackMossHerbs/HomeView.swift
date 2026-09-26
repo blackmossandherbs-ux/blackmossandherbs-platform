@@ -159,6 +159,7 @@ struct HomeView: View {
                                     .offset(x: 10, y: -10)
                             }
                         }
+                        .accessibilityLabel(cart.count > 0 ? "Cart, \(cart.count) items" : "Cart")
                     }
                 }
             }

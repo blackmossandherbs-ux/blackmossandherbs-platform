@@ -226,6 +226,7 @@ struct WisdomRow: View {
             Image(systemName: "chevron.right")
                 .font(.caption)
                 .foregroundColor(Theme.textMuted)
+                .accessibilityHidden(true)
         }
         .padding(16)
         .background(Theme.surface.opacity(0.5))

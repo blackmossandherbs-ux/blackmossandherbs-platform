@@ -235,6 +235,7 @@ struct AccountHeaderCard: View {
                 Button(action: { showEditSheet = true }) {
                     Image(systemName: "pencil.circle.fill").font(.title2).foregroundColor(Theme.secondary)
                 }
+                .accessibilityLabel("Edit profile")
             }
         }
         .padding(20)
@@ -610,6 +611,7 @@ struct SettingsRow: View {
             Image(systemName: "chevron.right")
                 .foregroundColor(Theme.textMuted)
                 .font(.caption)
+                .accessibilityHidden(true)
         }
         .padding()
         .background(Theme.surface)
