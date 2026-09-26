@@ -43,6 +43,7 @@ ios/DerivedData/
 ios/*.xcuserstate
 ios/**/xcuserdata/
 ios/**/*.xcworkspace/xcuserdata/
+ios/Generated/
 *.ipa
 *.dSYM.zip
 *.dSYM
