@@ -28,6 +28,20 @@ export async function POST(req: Request) {
         return new NextResponse(`Webhook Error: ${error.message}`, { status: 400 })
     }
 
+    // Stripe redelivers events on timeout, non-2xx responses, and per its retry
+    // schedule. Claim this event id up front so a redelivery of an event we've
+    // already fulfilled short-circuits here instead of double-fulfilling
+    // (duplicate order, double stock decrement, duplicate subscription row).
+    try {
+        await prisma.processedStripeEvent.create({ data: { stripeEventId: event.id } })
+    } catch (error: any) {
+        if (error?.code === 'P2002') {
+            console.log(`[Stripe Webhook] Skipping already-processed event ${event.id}`);
+            return new NextResponse('Webhook already processed', { status: 200 })
+        }
+        throw error
+    }
+
     const session = event.data.object as Stripe.Checkout.Session
 
     if (event.type === 'checkout.session.completed') {

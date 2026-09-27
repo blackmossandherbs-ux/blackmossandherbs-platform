@@ -29,7 +29,20 @@ const prismaMock = {
         update: mock(async (args: any) => ({ id: 'sub_row_1', ...args.data })),
     },
     consultation: { create: mock(async (args: any) => ({ id: 'consult_1', ...args.data })) },
+    processedStripeEvent: {
+        create: mock(async (args: any) => {
+            const id = args.data.stripeEventId
+            if (seenEventIds.has(id)) {
+                const err: any = new Error('Unique constraint failed on the fields: (`stripeEventId`)')
+                err.code = 'P2002'
+                throw err
+            }
+            seenEventIds.add(id)
+            return { id: 'evt_row_1', ...args.data }
+        }),
+    },
 }
+let seenEventIds = new Set<string>()
 mock.module('@/lib/prisma', () => ({ prisma: prismaMock }))
 
 function resetPrismaMock() {
@@ -40,6 +53,8 @@ function resetPrismaMock() {
     prismaMock.subscription.findUnique.mockClear()
     prismaMock.subscription.update.mockClear()
     prismaMock.consultation.create.mockClear()
+    prismaMock.processedStripeEvent.create.mockClear()
+    seenEventIds = new Set<string>()
 }
 
 function makeRequest(body: string, signature = 'valid-sig') {
@@ -73,6 +88,7 @@ describe('POST /api/webhooks/stripe', () => {
 
     test('checkout.session.completed with type=ORDER fulfills the order and decrements stock', async () => {
         constructEvent.mockImplementation(() => ({
+            id: 'evt_test_1',
             type: 'checkout.session.completed',
             data: {
                 object: {
@@ -111,6 +127,7 @@ describe('POST /api/webhooks/stripe', () => {
 
     test('checkout.session.completed rejects when userId metadata is missing', async () => {
         constructEvent.mockImplementation(() => ({
+            id: 'evt_test_2',
             type: 'checkout.session.completed',
             data: { object: { id: 'cs_test_2', metadata: { type: 'ORDER' } } },
         }) as any)
@@ -122,6 +139,7 @@ describe('POST /api/webhooks/stripe', () => {
 
     test('checkout.session.completed with type=SUBSCRIPTION creates an active subscription row', async () => {
         constructEvent.mockImplementation(() => ({
+            id: 'evt_test_3',
             type: 'checkout.session.completed',
             data: {
                 object: {
@@ -143,6 +161,7 @@ describe('POST /api/webhooks/stripe', () => {
 
     test('checkout.session.completed with type=CONSULTATION creates a scheduled consultation', async () => {
         constructEvent.mockImplementation(() => ({
+            id: 'evt_test_4',
             type: 'checkout.session.completed',
             data: {
                 object: {
@@ -161,6 +180,7 @@ describe('POST /api/webhooks/stripe', () => {
 
     test('a Prisma failure during fulfillment returns 500 (Stripe will retry)', async () => {
         constructEvent.mockImplementation(() => ({
+            id: 'evt_test_5',
             type: 'checkout.session.completed',
             data: {
                 object: {
@@ -186,6 +206,7 @@ describe('POST /api/webhooks/stripe', () => {
         }
         prismaMock.subscription.findUnique.mockImplementationOnce(async () => existing as any)
         constructEvent.mockImplementation(() => ({
+            id: 'evt_test_6',
             type: 'invoice.payment_succeeded',
             data: { object: { subscription: 'sub_stripe_3' } },
         }) as any)
@@ -202,6 +223,7 @@ describe('POST /api/webhooks/stripe', () => {
     test('invoice.payment_succeeded is a no-op when no matching subscription exists', async () => {
         prismaMock.subscription.findUnique.mockImplementationOnce(async () => null)
         constructEvent.mockImplementation(() => ({
+            id: 'evt_test_7',
             type: 'invoice.payment_succeeded',
             data: { object: { subscription: 'sub_unknown' } },
         }) as any)
@@ -214,6 +236,7 @@ describe('POST /api/webhooks/stripe', () => {
 
     test('customer.subscription.deleted marks the subscription CANCELLED', async () => {
         constructEvent.mockImplementation(() => ({
+            id: 'evt_test_8',
             type: 'customer.subscription.deleted',
             data: { object: { id: 'sub_stripe_4' } },
         }) as any)
@@ -227,12 +250,13 @@ describe('POST /api/webhooks/stripe', () => {
         expect(args.data.status).toBe('CANCELLED')
     })
 
-    test('KNOWN GAP: a redelivered checkout.session.completed double-fulfills (no idempotency guard)', async () => {
+    test('a redelivered event (same event.id) is fulfilled once, not twice', async () => {
         // Stripe redelivers webhooks on timeout/non-2xx/retry policy. The handler
-        // has no check for an already-processed session/payment_intent, so the
-        // same event delivered twice creates two orders and decrements stock twice.
-        // This test documents current behavior, not desired behavior — see report.
+        // claims the event id via processedStripeEvent before fulfilling, so a
+        // redelivery of an already-processed event short-circuits with 200
+        // instead of creating a second order/subscription/consultation.
         constructEvent.mockImplementation(() => ({
+            id: 'evt_test_dupe',
             type: 'checkout.session.completed',
             data: {
                 object: {
@@ -243,8 +267,11 @@ describe('POST /api/webhooks/stripe', () => {
             },
         }) as any)
         const { POST } = await import('@/app/api/webhooks/stripe/route')
-        await POST(makeRequest('{}'))
-        await POST(makeRequest('{}')) // same event, redelivered
-        expect(prismaMock.subscription.create).toHaveBeenCalledTimes(2) // <- the bug
+        const first = await POST(makeRequest('{}'))
+        const second = await POST(makeRequest('{}')) // same event, redelivered
+
+        expect(first.status).toBe(200)
+        expect(second.status).toBe(200)
+        expect(prismaMock.subscription.create).toHaveBeenCalledTimes(1)
     })
 })

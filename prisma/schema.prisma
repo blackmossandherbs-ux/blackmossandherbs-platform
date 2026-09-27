@@ -266,6 +266,14 @@ model Video {
   @@map("videos")
 }
 
+model ProcessedStripeEvent {
+  id            String   @id @default(cuid())
+  stripeEventId String   @unique
+  createdAt     DateTime @default(now())
+
+  @@map("processed_stripe_events")
+}
+
 model Consultation {
   id          String            @id @default(cuid())
   userId      String
