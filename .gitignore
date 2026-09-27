@@ -44,6 +44,8 @@ ios/*.xcuserstate
 ios/**/xcuserdata/
 ios/**/*.xcworkspace/xcuserdata/
 ios/Generated/
+ios/scripts/.env.testflight
 *.ipa
 *.dSYM.zip
 *.dSYM
+*.p8

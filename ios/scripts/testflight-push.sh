@@ -7,6 +7,9 @@ set -euo pipefail
 
 cd "$(dirname "$0")/.."
 
+# Local, gitignored API key config (see README-testflight.md for setup)
+[[ -f "scripts/.env.testflight" ]] && source "scripts/.env.testflight"
+
 PROJECT="BlackMossHerbs.xcodeproj"
 SCHEME="BlackMossHerbs"
 ARCHIVE_PATH="build/BlackMossHerbs.xcarchive"
