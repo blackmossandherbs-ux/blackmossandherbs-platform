@@ -19,7 +19,8 @@ import { SettingsService } from '@/lib/settings'
 export const dynamic = 'force-dynamic'
 
 export default async function HomePage() {
-    const featuredProducts = await ProductService.getFeaturedProducts(4);
+    const featuredProducts = await ProductService.getFeaturedProducts(8);
+    const categoryShowcase = await ProductService.getCategoryShowcase();
     const latestBlogs = await BlogService.getLatestPosts(3);
     const settings = await SettingsService.get();
 
@@ -90,6 +91,42 @@ export default async function HomePage() {
                     </div>
                 </div>
             </section>
+
+            {/* Shop by Category */}
+            {categoryShowcase.length > 0 && (
+                <section className="py-24 relative">
+                    <div className="container">
+                        <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+                            <div>
+                                <div className="text-[10px] font-black uppercase tracking-[0.4em] text-secondary-500 mb-4">Shop the Catalog</div>
+                                <h2 className="text-5xl md:text-6xl font-serif font-bold text-white tracking-tighter">Shop by <span className="text-secondary-400 italic">Category.</span></h2>
+                            </div>
+                        </div>
+                        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
+                            {categoryShowcase.map(({ category, count, image }) => (
+                                <Link
+                                    key={category}
+                                    href={`/shop?category=${encodeURIComponent(category)}`}
+                                    className="group relative aspect-[3/4] rounded-[1.75rem] overflow-hidden border border-earth-800/50 hover:border-secondary-500/50 transition-all duration-500"
+                                >
+                                    <Image
+                                        src={image || '/images/product-placeholder.svg'}
+                                        alt={category}
+                                        fill
+                                        sizes="(max-width: 768px) 50vw, 16vw"
+                                        className="object-cover opacity-70 group-hover:opacity-100 group-hover:scale-110 transition-all duration-700"
+                                    />
+                                    <div className="absolute inset-0 bg-gradient-to-t from-earth-950 via-earth-950/40 to-transparent" />
+                                    <div className="absolute bottom-0 left-0 right-0 p-5">
+                                        <h3 className="text-white font-serif font-bold text-lg leading-tight mb-1">{category}</h3>
+                                        <span className="text-[10px] font-black uppercase tracking-widest text-secondary-400">{count} Items</span>
+                                    </div>
+                                </Link>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+            )}
 
             {/* Holistic Healing Path Section */}
             <section className="py-32 relative overflow-hidden bg-stone-50">
@@ -174,6 +211,10 @@ export default async function HomePage() {
                                 compareAtPrice={product.compareAtPrice ?? undefined}
                                 images={product.images}
                                 category={product.category}
+                                featured={product.featured}
+                                isBundle={product.isBundle}
+                                description={product.description}
+                                stock={product.stock}
                             />
                         )) : (
                             <div className="col-span-full py-20 text-center text-earth-600 font-bold uppercase text-sm tracking-[0.2em] animate-pulse">
