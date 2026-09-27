@@ -168,4 +168,39 @@ export class ProductService {
             return [];
         }
     }
+
+    /**
+     * Get each active category with its product count and a representative
+     * image, for shoppable category grids (e.g. the homepage "Shop by
+     * Category" section).
+     */
+    static async getCategoryShowcase(): Promise<{ category: string; count: number; image?: string }[]> {
+        try {
+            const grouped = await prisma.product.groupBy({
+                by: ['category'],
+                where: { active: true },
+                _count: { _all: true },
+            });
+
+            const showcase = await Promise.all(
+                grouped.map(async (g) => {
+                    const sample = await prisma.product.findFirst({
+                        where: { active: true, category: g.category, images: { isEmpty: false } },
+                        select: { images: true },
+                        orderBy: { featured: 'desc' },
+                    });
+                    return {
+                        category: g.category,
+                        count: g._count._all,
+                        image: sample?.images?.[0],
+                    };
+                })
+            );
+
+            return showcase.sort((a, b) => b.count - a.count);
+        } catch (error) {
+            console.error('[ProductService.getCategoryShowcase] FAILURE:', error);
+            return [];
+        }
+    }
 }

@@ -15,11 +15,8 @@ interface ProductCardProps {
     category?: string
     featured?: boolean
     discount?: number
-    botanicalData?: {
-        minerals?: string[]
-        origin?: string
-        alkalinity?: string
-    }
+    description?: string
+    stock?: number
     isBundle?: boolean
 }
 
@@ -32,11 +29,8 @@ export default function ProductCard({
     category,
     featured,
     discount = 0,
-    botanicalData = {
-        minerals: ['Iron', 'Potassium', 'Magnesium'],
-        origin: 'Wildcrafted Caribbean',
-        alkalinity: '9.0 pH'
-    },
+    description,
+    stock,
     isBundle
 }: ProductCardProps) {
     const formatPrice = (amount: number) => `£${amount.toFixed(2)}`
@@ -62,33 +56,20 @@ export default function ProductCard({
                         className="object-cover transition-transform duration-1000 group-hover:scale-110 opacity-80 group-hover:opacity-100"
                     />
 
-                    {/* Botanical Hover Data */}
-                    <div className="absolute inset-0 bg-earth-950/90 backdrop-blur-md opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-center p-8">
-                        <div className="text-[10px] font-black uppercase tracking-[0.3em] text-secondary-400 mb-6">Biological Data</div>
-                        <div className="space-y-4">
-                            <div>
-                                <div className="text-[8px] font-black uppercase text-earth-500 tracking-widest mb-1">Key Minerals</div>
-                                <div className="flex flex-wrap gap-2">
-                                    {botanicalData.minerals?.map(m => (
-                                        <span key={m} className="px-2 py-1 bg-white/5 border border-white/10 rounded-md text-[9px] text-white">{m}</span>
-                                    ))}
-                                </div>
+                    {/* Description Hover Panel */}
+                    {description && (
+                        <div className="absolute inset-0 bg-earth-950/90 backdrop-blur-md opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-center p-8">
+                            <div className="text-[10px] font-black uppercase tracking-[0.3em] text-secondary-400 mb-6">
+                                {category || 'Product'} Notes
                             </div>
-                            <div className="grid grid-cols-2 gap-4">
-                                <div>
-                                    <div className="text-[8px] font-black uppercase text-earth-500 tracking-widest mb-1">Origin</div>
-                                    <div className="text-[10px] text-white font-bold">{botanicalData.origin}</div>
-                                </div>
-                                <div>
-                                    <div className="text-[8px] font-black uppercase text-earth-500 tracking-widest mb-1">Alkalinity</div>
-                                    <div className="text-[10px] text-primary-400 font-bold">{botanicalData.alkalinity}</div>
-                                </div>
+                            <p className="text-sm text-stone-300 leading-relaxed line-clamp-6">
+                                {description}
+                            </p>
+                            <div className="mt-8 pt-6 border-t border-white/10 text-[10px] font-black uppercase tracking-widest text-secondary-400 flex items-center gap-2">
+                                View Full Details <ArrowRight size={10} />
                             </div>
                         </div>
-                        <div className="mt-8 pt-6 border-t border-white/10 text-[10px] font-black uppercase tracking-widest text-secondary-400 flex items-center gap-2">
-                            View Fact Sheet <ArrowRight size={10} />
-                        </div>
-                    </div>
+                    )}
 
                     {/* Badges */}
                     <div className="absolute top-6 left-6 flex flex-col gap-2 z-10 group-hover:opacity-0 transition-opacity">
@@ -105,6 +86,11 @@ export default function ProductCard({
                         {discount > 0 && (
                             <span className="px-3 py-1 bg-primary-600 text-white text-[8px] font-black uppercase tracking-widest rounded-full">
                                 -{discount}% Restoration
+                            </span>
+                        )}
+                        {typeof stock === 'number' && stock > 0 && stock <= 5 && (
+                            <span className="px-3 py-1 bg-red-900/80 text-white text-[8px] font-black uppercase tracking-widest rounded-full border border-red-500/30">
+                                Only {stock} Left
                             </span>
                         )}
                     </div>
@@ -137,8 +123,9 @@ export default function ProductCard({
                     </div>
                     <button
                         onClick={handleAdd}
-                        aria-label={`Add ${name} to cart`}
-                        className="w-12 h-12 bg-white/5 rounded-full flex items-center justify-center border border-white/10 hover:bg-primary-600 hover:border-primary-600 transition-all text-white"
+                        disabled={stock === 0}
+                        aria-label={stock === 0 ? `${name} is sold out` : `Add ${name} to cart`}
+                        className="w-12 h-12 bg-white/5 rounded-full flex items-center justify-center border border-white/10 hover:bg-primary-600 hover:border-primary-600 transition-all text-white disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:bg-white/5 disabled:hover:border-white/10"
                     >
                         {added ? <Check className="w-5 h-5 text-primary-400" /> : <ShoppingCart className="w-5 h-5" />}
                     </button>
