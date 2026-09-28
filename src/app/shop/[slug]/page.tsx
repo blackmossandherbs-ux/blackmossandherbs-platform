@@ -63,7 +63,7 @@ export default async function ProductPage({ params }: { params: { slug: string }
                                 {discount > 0 && (
                                     <div className="absolute top-8 left-8">
                                         <span className="px-6 py-2 bg-secondary-500 text-stone-950 text-[10px] font-black uppercase tracking-widest rounded-full shadow-2xl">
-                                            -{discount}% Authority
+                                            -{discount}% Off
                                         </span>
                                     </div>
                                 )}
@@ -116,16 +116,18 @@ export default async function ProductPage({ params }: { params: { slug: string }
                             <p className="text-earth-300 text-lg leading-relaxed italic font-light mb-8">
                                 &quot;{product.description}&quot;
                             </p>
-                            <div className="space-y-4">
-                                {product.benefits.map((benefit: string, index: number) => (
-                                    <div key={index} className="flex items-center gap-3 text-sm text-stone-300 font-medium">
-                                        <div className="w-5 h-5 bg-primary-900/40 rounded-full flex items-center justify-center border border-primary-500/30">
-                                            <Check className="w-3 h-3 text-primary-400" />
+                            {product.benefits.length > 0 && (
+                                <div className="space-y-4">
+                                    {product.benefits.map((benefit: string, index: number) => (
+                                        <div key={index} className="flex items-center gap-3 text-sm text-stone-300 font-medium">
+                                            <div className="w-5 h-5 bg-primary-900/40 rounded-full flex items-center justify-center border border-primary-500/30">
+                                                <Check className="w-3 h-3 text-primary-400" />
+                                            </div>
+                                            {benefit}
                                         </div>
-                                        {benefit}
-                                    </div>
-                                ))}
-                            </div>
+                                    ))}
+                                </div>
+                            )}
                         </div>
 
                         {/* The Research */}
@@ -184,19 +186,21 @@ export default async function ProductPage({ params }: { params: { slug: string }
 
                         {/* Technical Matrix */}
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                            <div className="p-6 bg-earth-950/50 border border-earth-800 rounded-2xl">
-                                <h3 className="font-black text-[10px] mb-3 uppercase text-earth-500 tracking-[0.2em]">Therapeutic Goals</h3>
-                                <div className="flex flex-wrap gap-2">
-                                    {product.therapeuticGoals?.map((goal: string) => (
-                                        <span key={goal} className="px-3 py-1 bg-white/5 border border-white/10 text-[9px] font-bold text-earth-400 rounded-lg">
-                                            {goal}
-                                        </span>
-                                    ))}
+                            {product.therapeuticGoals && product.therapeuticGoals.length > 0 && (
+                                <div className="p-6 bg-earth-950/50 border border-earth-800 rounded-2xl">
+                                    <h3 className="font-black text-[10px] mb-3 uppercase text-earth-500 tracking-[0.2em]">Therapeutic Goals</h3>
+                                    <div className="flex flex-wrap gap-2">
+                                        {product.therapeuticGoals.map((goal: string) => (
+                                            <span key={goal} className="px-3 py-1 bg-white/5 border border-white/10 text-[9px] font-bold text-earth-400 rounded-lg">
+                                                {goal}
+                                            </span>
+                                        ))}
+                                    </div>
                                 </div>
-                            </div>
+                            )}
                             <div className="p-6 bg-earth-950/50 border border-earth-800 rounded-2xl">
-                                <h3 className="font-black text-[10px] mb-3 uppercase text-earth-500 tracking-[0.2em]">Biometric ID</h3>
-                                <div className="text-secondary-400 font-mono text-xs uppercase">Entity_ALC_{product.id.slice(-8)}</div>
+                                <h3 className="font-black text-[10px] mb-3 uppercase text-earth-500 tracking-[0.2em]">SKU</h3>
+                                <div className="text-secondary-400 font-mono text-xs uppercase">{product.id.slice(-8)}</div>
                             </div>
                         </div>
                     </div>
