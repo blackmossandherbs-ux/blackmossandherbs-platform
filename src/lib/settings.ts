@@ -26,18 +26,18 @@ export interface SiteSettings {
 export const DEFAULT_SETTINGS: SiteSettings = {
     announcementEnabled: false,
     announcementText: 'Free UK shipping on orders over £50 — wildcrafted, alkaline-aligned.',
-    heroBadge: 'Botanical Authority',
-    heroTitleLine1: 'Biological',
-    heroTitleAccent: 'Restoration.',
+    heroBadge: 'Wildcrafted Herbal Shop',
+    heroTitleLine1: 'Real Herbs.',
+    heroTitleAccent: 'Real Results.',
     heroQuote:
-        'Where traditional herbal wisdom meets modern biological reality. We don’t just sell products; we provide the framework for alkaline excellence.',
-    heroPrimaryCta: 'Manifest Wellness',
-    heroSecondaryCta: 'Clinical Guidance',
-    featuredHeading: 'Biological',
-    featuredAccent: 'Formulas.',
-    newsletterHeading: 'Join the Alchemist',
+        'Wildcrafted herbs and sea moss, sourced with care — plus honest, one-to-one guidance from people who actually use them.',
+    heroPrimaryCta: 'Shop Now',
+    heroSecondaryCta: 'Free Consultation',
+    featuredHeading: 'Bestselling',
+    featuredAccent: 'Products.',
+    newsletterHeading: 'Join the',
     newsletterSubtext:
-        'Subscribe to receive alchemical protocols, botanical discoveries, and exclusive authority updates.',
+        'New products, real herbal advice, and member-only offers — straight to your inbox.',
 }
 
 const SETTINGS_KEY = 'site'
