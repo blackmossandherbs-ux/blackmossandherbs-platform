@@ -20,9 +20,12 @@ export default function MembershipPage() {
                         <span className="text-primary-500">✓</span> Priority Dispatch
                     </li>
                 </ul>
-                <button className="w-full py-4 bg-secondary-500 hover:bg-secondary-400 text-black font-bold uppercase tracking-widest rounded-xl transition-all">
+                <Link
+                    href="/contact"
+                    className="block w-full py-4 bg-secondary-500 hover:bg-secondary-400 text-black font-bold uppercase tracking-widest rounded-xl transition-all text-center"
+                >
                     Apply for Access
-                </button>
+                </Link>
             </div>
         </div>
     );
