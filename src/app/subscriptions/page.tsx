@@ -109,7 +109,7 @@ export default function SubscriptionsPage() {
                                 <div className="mb-6">
                                     <div className="flex items-baseline gap-2">
                                         <span className="text-5xl font-bold text-earth-900">
-                                            {formatPrice(plan.price).split('.')[0]}
+                                            {formatPrice(plan.price)}
                                         </span>
                                         <span className="text-earth-600">/{plan.interval}</span>
                                     </div>
