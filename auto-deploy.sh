@@ -103,7 +103,7 @@ if [ -d "blackmossandherbs-platform" ]; then
     cd blackmossandherbs-platform
     git pull origin main
 else
-    git clone https://github.com/richhabits/blackmossandherbs-platform.git
+    git clone https://github.com/blackmossandherbs-ux/blackmossandherbs-platform.git
     cd blackmossandherbs-platform
 fi
 
