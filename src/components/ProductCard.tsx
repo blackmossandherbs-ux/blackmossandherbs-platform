@@ -37,6 +37,16 @@ export default function ProductCard({
     const { addItem } = useCart()
     const [added, setAdded] = useState(false)
 
+    // Derive the discount badge from compareAtPrice (same formula as the
+    // product detail page) when no explicit discount prop is passed.
+    // Neither the shop page nor the homepage passes `discount`, so without
+    // this the badge could never show.
+    const computedDiscount = discount > 0
+        ? discount
+        : (compareAtPrice && compareAtPrice > price
+            ? Math.round(((compareAtPrice - price) / compareAtPrice) * 100)
+            : 0)
+
     const handleAdd = () => {
         addItem({ slug, name, price, image: images?.[0] })
         setAdded(true)
@@ -83,9 +93,9 @@ export default function ProductCard({
                                 Authority Pick
                             </span>
                         )}
-                        {discount > 0 && (
+                        {computedDiscount > 0 && (
                             <span className="px-3 py-1 bg-primary-600 text-white text-[8px] font-black uppercase tracking-widest rounded-full">
-                                -{discount}% Restoration
+                                -{computedDiscount}% Off
                             </span>
                         )}
                         {typeof stock === 'number' && stock > 0 && stock <= 5 && (
