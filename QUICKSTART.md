@@ -11,7 +11,7 @@
 ssh root@your-server-ip
 
 # Download and run
-wget https://raw.githubusercontent.com/richhabits/blackmossandherbs-platform/main/auto-deploy.sh
+wget https://raw.githubusercontent.com/blackmossandherbs-ux/blackmossandherbs-platform/main/auto-deploy.sh
 chmod +x auto-deploy.sh
 ./auto-deploy.sh
 ```
