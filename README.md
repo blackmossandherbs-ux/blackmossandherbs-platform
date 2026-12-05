@@ -24,13 +24,14 @@ A comprehensive global herbal wellness platform featuring eCommerce, subscriptio
 - **Database**: PostgreSQL with Prisma ORM
 - **Authentication**: NextAuth.js
 - **Payments**: Stripe
+- **iOS App**: Native Swift app in `ios/` (TestFlight — see `ios/scripts/README-testflight.md`)
 - **Deployment**: Production-ready
 
 ## 📦 Installation
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/richhabits/blackmossandherbs-platform.git
+   git clone https://github.com/blackmossandherbs-ux/blackmossandherbs-platform.git
    cd blackmossandherbs-platform
    ```
 
@@ -75,7 +76,7 @@ A comprehensive global herbal wellness platform featuring eCommerce, subscriptio
    ```
 3. Update your `.env` file with the connection string:
    ```
-   DATABASE_URL="postgresql://username:password@localhost:5432/blackmossandherbs"
+   DATABASE_URL="postgresql://user:password@localhost:5432/blackmossandherbs"
    ```
 
 ### Production Database
@@ -107,7 +108,7 @@ For production, we recommend:
    ```
 2. Add to `.env`:
    ```
-   NEXTAUTH_SECRET=your-generated-secret
+   NEXTAUTH_SECRET="your-secret-key-here"
    NEXTAUTH_URL=http://localhost:3000
    ```
 
@@ -134,6 +135,8 @@ npm start
 - **DigitalOcean App Platform**: Scalable hosting
 - **AWS Amplify**: Enterprise solution
 
+> **Live site:** the production site at https://blackmossandherbs.com is deployed from `main` by GitHub Actions (`.github/workflows/deploy.yml`) via SSH to the self-hosted server — see [DEPLOYMENT.md](DEPLOYMENT.md) and [QUICKSTART.md](QUICKSTART.md). Vercel/Netlify above are untested alternatives, not the current deployment path.
+
 ## 📁 Project Structure
 
 ```
@@ -154,15 +157,18 @@ blackmossandherbs-platform/
 │   │   ├── layout.tsx        # Root layout
 │   │   ├── page.tsx          # Homepage
 │   │   └── globals.css       # Global styles
+│   ├── __tests__/            # Bun tests (checkout, Stripe webhooks, account deletion)
 │   ├── components/           # Reusable components
 │   │   ├── Button.tsx
 │   │   ├── Footer.tsx
 │   │   ├── Header.tsx
 │   │   └── ProductCard.tsx
-│   └── lib/                  # Utilities
-│       ├── prisma.ts         # Database client
-│       ├── stripe.ts         # Stripe client
-│       └── utils.ts          # Helper functions
+│   ├── lib/                  # Utilities
+│   │   ├── prisma.ts         # Database client
+│   │   ├── stripe.ts         # Stripe client
+│   │   └── utils.ts          # Helper functions
+│   └── services/             # Product, blog, video and subscription services
+├── ios/                      # Native Swift iOS app (XcodeGen project)
 ├── .env.example              # Environment template
 ├── next.config.js            # Next.js config
 ├── tailwind.config.js        # Tailwind config
@@ -174,13 +180,13 @@ blackmossandherbs-platform/
 ### Colors
 
 Edit `tailwind.config.js` to customize the color palette:
-- `primary`: Main brand color (green)
-- `secondary`: Accent color (yellow)
+- `primary`: Main brand color (charcoal black)
+- `secondary`: Accent color (gold)
 - `earth`: Neutral tones
 
 ### Content
 
-- Products: Update mock data in shop pages or connect to database
+- Products: Stored in PostgreSQL via Prisma and managed through the admin panel — not mock data
 - Blog posts: Add content through admin panel or database
 - Videos: Integrate with video hosting service
 
@@ -192,8 +198,10 @@ Edit `tailwind.config.js` to customize the color palette:
 - `npm run build` - Build for production
 - `npm start` - Start production server
 - `npm run lint` - Run ESLint
+- `npm test` - Run tests (`bun test`)
 - `npm run db:generate` - Generate Prisma client
 - `npm run db:push` - Push schema to database
+- `npm run db:seed` - Seed database (`node prisma/seed.js`)
 - `npm run db:studio` - Open Prisma Studio
 
 ## 📝 Environment Variables
@@ -202,11 +210,11 @@ Required variables:
 
 ```env
 # Database
-DATABASE_URL="postgresql://..."
+DATABASE_URL="postgresql://user:password@localhost:5432/blackmossandherbs"
 
 # NextAuth
 NEXTAUTH_URL="http://localhost:3000"
-NEXTAUTH_SECRET="your-secret"
+NEXTAUTH_SECRET="your-secret-key-here"
 
 # Stripe
 NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY="pk_..."
@@ -216,6 +224,8 @@ STRIPE_WEBHOOK_SECRET="whsec_..."
 # App
 NEXT_PUBLIC_APP_URL="http://localhost:3000"
 ```
+
+See `.env.example` for the full list (email/SMTP, Stripe subscription price IDs, cron secret, Anthropic API key, Google Analytics/Search Console/Sign-In, reCAPTCHA, business address).
 
 ## 🐛 Troubleshooting
 
@@ -245,10 +255,8 @@ For support, email support@blackmossandherbs.com or visit our website.
 ## 🌟 Features Coming Soon
 
 - [ ] Real-time chat support
-- [ ] Mobile app (React Native)
 - [ ] Advanced analytics dashboard
 - [ ] Multi-language support
-- [ ] Loyalty rewards program
 - [ ] AI-powered product recommendations
 
 ---
