@@ -32,7 +32,7 @@ sudo chmod +x /usr/local/bin/docker-compose
 
 ```bash
 cd /var/www
-sudo git clone https://github.com/richhabits/blackmossandherbs-platform.git
+sudo git clone https://github.com/blackmossandherbs-ux/blackmossandherbs-platform.git
 cd blackmossandherbs-platform
 ```
 
@@ -89,7 +89,7 @@ sudo npm install -g pm2
 
 ```bash
 cd /var/www
-sudo git clone https://github.com/richhabits/blackmossandherbs-platform.git
+sudo git clone https://github.com/blackmossandherbs-ux/blackmossandherbs-platform.git
 cd blackmossandherbs-platform
 
 # Install dependencies
