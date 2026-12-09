@@ -5,8 +5,9 @@
 // learn more about it in the docs: https://pris.ly/d/prisma-schema
 
 generator client {
-  provider      = "prisma-client-js"
-  binaryTargets = ["native", "linux-musl-openssl-3.0.x"]
+  provider        = "prisma-client-js"
+  previewFeatures = ["driverAdapters"]
+  binaryTargets   = ["native", "linux-musl-openssl-3.0.x"]
 }
 
 datasource db {
@@ -37,7 +38,7 @@ model User {
   downloads     Download[]
   loyaltyPoints Int       @default(0)
   biologicalProfile BiologicalProfile?
-  
+
   @@map("users")
 }
 
@@ -137,7 +138,7 @@ model Download {
   digitalProductId String
   downloadedAt    DateTime @default(now())
 
-  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user            User           @relation(fields: [userId], references: [id], onDelete: Cascade)
   digitalProduct  DigitalProduct @relation(fields: [digitalProductId], references: [id], onDelete: Cascade)
 
   @@map("downloads")
@@ -325,7 +326,7 @@ model Membership {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
   tier      MembershipTier @relation(fields: [tierId], references: [id])
 
   @@map("memberships")
@@ -370,19 +371,19 @@ model BiologicalProfile {
   id              String   @id @default(cuid())
   userId          String   @unique
   user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  
+
   // Intake Data (Clinical Health Brief)
   healthGoals     String[] // e.g., "Gut Health", "Energy", "Immunity"
   dietType        String?  // e.g., "Alkaline", "Vegan", "Standard"
   allergies       String[]
-  
+
   // Extended Clinical Intake
   primaryAilments    String?  // Free-text: conditions like Arthritis, Cancer, PCOS
   currentMedications String?  // Free-text: prescriptions & supplements
   digestion          String?  // e.g., "Regular", "Sluggish", "Constipated", "Loose"
   sleepHours         String?  // e.g., "Under 4", "4-6", "6-8", "8+"
   stressLevel        String?  // e.g., "Low", "Moderate", "High"
-  
+
   // Clinical / Admin Fields
   clinicalNotes   String?  // Private notes for admins/herbalists
   activeCondition String?  // e.g., "Anemia" (Admin controlled)
@@ -390,7 +391,7 @@ model BiologicalProfile {
   // Patient-provided note from their own doctor (distinct from admin clinicalNotes)
   doctorNote      String?
   doctorNoteAt    DateTime?
-  
+
   createdAt       DateTime @default(now())
   updatedAt       DateTime @updatedAt
 
