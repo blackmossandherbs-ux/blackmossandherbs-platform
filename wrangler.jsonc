@@ -5,7 +5,6 @@
     "nodejs_compat",
     "global_fetch_strictly_public"
   ],
-  "main": ".open-next/worker.js",
   "name": "blackmossandherbs-platform",
   "pages_build_output_dir": ".open-next"
 }
