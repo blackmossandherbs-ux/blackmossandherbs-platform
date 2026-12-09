@@ -1,6 +1,10 @@
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
 
 initOpenNextCloudflareForDev();
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const nextConfig = {
   output: 'standalone',
@@ -11,6 +15,33 @@ const nextConfig = {
     formats: ['image/avif', 'image/webp'],
     deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 3840],
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
+  },
+  // Prisma Client on Cloudflare Workers: Next's server bundler resolves
+  // `@prisma/client` to its Node entry, whose Rust engine bootstrap calls
+  // fs.readdir — not implemented in the Workers runtime (unenv stub), so
+  // every database query fails at runtime with
+  // "[unenv] fs.readdir is not implemented yet!". Point the server bundle
+  // at the generated WASM entry instead: it runs the query engine as
+  // WebAssembly and talks to Neon through the driver adapter, and its
+  // platform detection is a no-op (no fs access). Production builds only,
+  // so local `next dev` keeps the Node entry.
+  // NOTE: `prisma generate` must keep generating WITH the engine (no
+  // --no-engine): the WASM entry needs query_engine_bg.wasm, and in
+  // Prisma 5.20 the adapter refuses a --no-engine client outright.
+  webpack: (config, { isServer }) => {
+    if (isServer && process.env.NODE_ENV === "production") {
+      config.resolve.alias = {
+        ...config.resolve.alias,
+        "@prisma/client$": path.join(
+          __dirname,
+          "node_modules",
+          ".prisma",
+          "client",
+          "wasm.js"
+        ),
+      };
+    }
+    return config;
   },
   async headers() {
     return [
