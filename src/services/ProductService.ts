@@ -175,6 +175,18 @@ export class ProductService {
      * Category" section).
      */
     static async getCategoryShowcase(): Promise<{ category: string; count: number; image?: string }[]> {
+        // One distinct, representative photo per category. Without this,
+        // the showcase fell back to the first product image in each
+        // category, so Herbs and Pantry both showed the same powder-bowl
+        // photo and the tiles looked blank while lazy images loaded.
+        const CATEGORY_IMAGES: Record<string, string> = {
+            Herbs: '/images/herbal_tea.webp',
+            'Sea Moss': '/images/sea_moss_gold.webp',
+            Supplements: '/images/herbal_capsules.webp',
+            Bundles: '/images/sea_moss_purple.webp',
+            Pantry: '/images/herbal_powder.webp',
+            Oils: '/images/herbal_oil.webp',
+        };
         try {
             const grouped = await prisma.product.groupBy({
                 by: ['category'],
@@ -192,7 +204,7 @@ export class ProductService {
                     return {
                         category: g.category,
                         count: g._count._all,
-                        image: sample?.images?.[0],
+                        image: CATEGORY_IMAGES[g.category] ?? sample?.images?.[0],
                     };
                 })
             );

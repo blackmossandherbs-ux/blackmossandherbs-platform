@@ -105,7 +105,7 @@ export default function AIChatWidget() {
     };
 
     return (
-        <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end">
+        <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex flex-col items-end">
             {/* Chat Window */}
             {isOpen && (
                 <div className="mb-4 w-80 md:w-96 bg-earth-900 border border-earth-700 rounded-2xl shadow-2xl overflow-hidden flex flex-col animate-in slide-in-from-bottom-5 fade-in duration-300">
@@ -206,7 +206,7 @@ export default function AIChatWidget() {
             {/* Toggle Button */}
             <button
                 onClick={() => setIsOpen(!isOpen)}
-                className={`p-4 rounded-full shadow-lg transition-all duration-300 hover:scale-105 flex items-center justify-center ${isOpen ? 'bg-earth-800 text-earth-400 rotate-90' : 'bg-gradient-to-r from-primary-700 to-secondary-600 text-white animate-pulse-slow'
+                className={`p-3 sm:p-4 rounded-full shadow-lg transition-all duration-300 hover:scale-105 flex items-center justify-center ${isOpen ? 'bg-earth-800 text-earth-400 rotate-90' : 'bg-gradient-to-r from-primary-700 to-secondary-600 text-white animate-pulse-slow'
                     }`}
             >
                 {isOpen ? <X size={24} /> : <Sparkles size={24} />}

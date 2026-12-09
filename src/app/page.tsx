@@ -55,13 +55,13 @@ export default async function HomePage() {
                             </p>
                             <div className="flex flex-col sm:flex-row gap-6">
                                 <Link href="/shop">
-                                    <button className="h-20 px-10 text-lg font-black uppercase tracking-widest bg-primary-600 hover:bg-primary-500 text-white rounded-2xl transition-all shadow-2xl shadow-primary-900/40 group flex items-center justify-center">
+                                    <button className="h-16 sm:h-20 px-6 sm:px-10 text-base sm:text-lg whitespace-nowrap font-black uppercase tracking-widest bg-primary-600 hover:bg-primary-500 text-white rounded-2xl transition-all shadow-2xl shadow-primary-900/40 group flex items-center justify-center">
                                         {settings.heroPrimaryCta}
                                         <ArrowRight className="ml-3 w-5 h-5 group-hover:translate-x-2 transition-transform" />
                                     </button>
                                 </Link>
                                 <Link href="/consultations">
-                                    <button className="h-20 px-10 text-lg font-black uppercase tracking-widest border border-earth-700 hover:border-earth-500 text-white rounded-2xl transition-all hover:bg-white/5">
+                                    <button className="h-16 sm:h-20 px-6 sm:px-10 text-base sm:text-lg whitespace-nowrap font-black uppercase tracking-widest border border-earth-700 hover:border-earth-500 text-white rounded-2xl transition-all hover:bg-white/5">
                                         {settings.heroSecondaryCta}
                                     </button>
                                 </Link>
@@ -70,7 +70,7 @@ export default async function HomePage() {
 
                         <div className="relative group animate-in fade-in slide-in-from-right-8 duration-1000">
                             <div className="absolute -inset-4 bg-gradient-to-r from-primary-500/20 to-secondary-500/20 rounded-[3rem] blur-2xl opacity-50 group-hover:opacity-100 transition-opacity duration-1000"></div>
-                            <div className="relative aspect-[4/5] rounded-[2.5rem] overflow-hidden glass-premium p-3 border border-white/10 shadow-3xl">
+                            <div className="relative aspect-square sm:aspect-[4/5] rounded-[2.5rem] overflow-hidden glass-premium p-3 border border-white/10 shadow-3xl">
                                 <div className="h-full w-full rounded-[2rem] overflow-hidden relative">
                                     <Image
                                         src="/images/sea_moss_gold.webp"
@@ -78,9 +78,9 @@ export default async function HomePage() {
                                         fill
                                         sizes="(max-width: 1024px) 100vw, 50vw"
                                         priority
-                                        className="object-cover transition-all duration-1000 group-hover:scale-105"
+                                        className="object-cover object-center transition-all duration-1000 group-hover:scale-105"
                                     />
-                                    <div className="absolute inset-0 bg-gradient-to-t from-earth-950 via-earth-950/20 to-transparent"></div>
+                                    <div className="absolute inset-0 bg-gradient-to-t from-earth-950/80 via-earth-950/10 to-transparent"></div>
                                     <div className="absolute bottom-10 left-10">
                                         <div className="text-[10px] font-black uppercase tracking-[0.3em] text-secondary-400 mb-2">Wildcrafted Source</div>
                                         <h3 className="text-4xl font-serif font-bold text-white">Biological Gold.</h3>
@@ -107,16 +107,16 @@ export default async function HomePage() {
                                 <Link
                                     key={category}
                                     href={`/shop?category=${encodeURIComponent(category)}`}
-                                    className="group relative aspect-[3/4] rounded-[1.75rem] overflow-hidden border border-earth-800/50 hover:border-secondary-500/50 transition-all duration-500"
+                                    className="group relative aspect-[3/4] rounded-[1.75rem] overflow-hidden bg-earth-900 border border-earth-800/50 hover:border-secondary-500/50 transition-all duration-500"
                                 >
                                     <Image
                                         src={image || '/images/product-placeholder.svg'}
                                         alt={category}
                                         fill
                                         sizes="(max-width: 768px) 50vw, 16vw"
-                                        className="object-cover opacity-70 group-hover:opacity-100 group-hover:scale-110 transition-all duration-700"
+                                        className="object-cover opacity-90 group-hover:opacity-100 group-hover:scale-110 transition-all duration-700"
                                     />
-                                    <div className="absolute inset-0 bg-gradient-to-t from-earth-950 via-earth-950/40 to-transparent" />
+                                    <div className="absolute inset-0 bg-gradient-to-t from-earth-950 via-earth-950/20 to-transparent" />
                                     <div className="absolute bottom-0 left-0 right-0 p-5">
                                         <h3 className="text-white font-serif font-bold text-lg leading-tight mb-1">{category}</h3>
                                         <span className="text-[10px] font-black uppercase tracking-widest text-secondary-400">{count} Items</span>
@@ -162,7 +162,7 @@ export default async function HomePage() {
                         <div className="bg-earth-950 p-12 md:p-24 relative overflow-hidden group">
                             <div className="absolute inset-0 opacity-40 group-hover:scale-110 transition-transform duration-[4s]">
                                 <Image
-                                    src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&q=80"
+                                    src="/images/burdock_root.webp"
                                     fill
                                     sizes="100vw"
                                     className="object-cover grayscale"
@@ -270,7 +270,7 @@ export default async function HomePage() {
                             </Link>
                         )) : (
                             <div className="col-span-full py-20 text-center text-earth-600 font-bold uppercase text-xs tracking-[0.2em]">
-                                Loading Articles...
+                                New articles coming soon.
                             </div>
                         )}
                     </div>

@@ -50,7 +50,7 @@ export default function CartPage() {
                 <h1 className="section-title mb-8">Shopping Cart</h1>
 
                 {items.length === 0 ? (
-                    <div className="card p-12 text-center">
+                    <div className="card p-12 text-center min-h-[50vh] flex flex-col items-center justify-center">
                         <div className="text-6xl mb-4">🛒</div>
                         <h2 className="text-2xl font-serif font-bold text-earth-900 mb-2">
                             Your cart is empty
@@ -136,7 +136,7 @@ export default function CartPage() {
 
                         {/* Order Summary */}
                         <div>
-                            <div className="card p-6 sticky top-24">
+                            <div className="card p-6 sticky top-28">
                                 <h2 className="text-2xl font-serif font-bold text-earth-900 mb-6">
                                     Order Summary
                                 </h2>

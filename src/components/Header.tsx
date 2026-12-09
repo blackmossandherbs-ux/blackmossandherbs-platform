@@ -22,9 +22,9 @@ export default function Header() {
     const { count } = useCart()
 
     return (
-        <header className="sticky top-0 z-50 py-4">
+        <header className="sticky top-0 z-50 bg-stone-950 py-4">
             <nav className="container">
-                <div className="organic-glass rounded-2xl px-4 sm:px-6 lg:px-10 py-4 flex items-center justify-between">
+                <div className="rounded-2xl border border-white/10 bg-stone-900 px-4 sm:px-6 lg:px-10 py-4 flex items-center justify-between shadow-[0_8px_32px_rgba(0,0,0,0.5)]">
                     {/* Logo */}
                     <Link href="/" className="flex items-center space-x-3 group">
                         <div className="w-12 h-12 bg-gradient-to-br from-primary-700 to-primary-950 rounded-xl flex items-center justify-center shadow-lg group-hover:shadow-secondary-500/20 transition-all duration-500">

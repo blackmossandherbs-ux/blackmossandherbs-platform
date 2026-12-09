@@ -107,7 +107,7 @@ export default function Footer() {
                     </div>
                 </div>
 
-                <div className="border-t border-earth-800 mt-8 pt-8 flex flex-col items-center text-center text-sm text-earth-400">
+                <div className="border-t border-earth-800 mt-8 pt-8 pb-20 flex flex-col items-center text-center text-sm text-earth-400">
                     <p className="max-w-3xl mb-4 italic">
                         Disclaimer: These statements have not been evaluated by the FDA or any medical authority. Our products and protocols are for educational and traditional herbal purposes only. They are not intended to diagnose, treat, cure, or prevent any disease. Always consult with a qualified health professional.
                     </p>

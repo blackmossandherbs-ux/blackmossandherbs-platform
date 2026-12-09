@@ -56,7 +56,7 @@ export default async function ShopPage({
                 <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
                     {/* Filters Sidebar */}
                     <aside className="lg:col-span-1">
-                        <div className="card p-8 sticky top-24 border border-earth-800 bg-earth-900/40 backdrop-blur-xl rounded-[2.5rem]">
+                        <div className="card p-8 sticky top-28 border border-earth-800 bg-earth-900/40 backdrop-blur-xl rounded-[2.5rem]">
                             <div className="flex items-center gap-2 mb-8">
                                 <Filter className="w-5 h-5 text-secondary-400" />
                                 <h2 className="text-xl font-serif font-bold text-white">Filter by Category</h2>
@@ -81,7 +81,7 @@ export default async function ShopPage({
                                         className={`flex items-center justify-between px-4 py-3 rounded-xl text-sm font-medium transition-all ${
                                             activeCategory === category
                                                 ? 'bg-secondary-500 text-earth-950 font-bold'
-                                                : 'text-earth-400 hover:bg-white/5 hover:text-white'
+                                                : 'text-earth-200 hover:bg-white/5 hover:text-white'
                                         }`}
                                     >
                                         {category}
@@ -104,7 +104,7 @@ export default async function ShopPage({
                     {/* Products Grid */}
                     <div className="lg:col-span-3">
                         <div className="flex items-center justify-between mb-8">
-                            <p className="text-earth-500 font-mono text-xs uppercase tracking-widest">
+                            <p className="text-earth-300 font-mono text-xs uppercase tracking-widest">
                                 <span className="text-white font-bold">{products.length}</span> {activeCategory ? `in ${activeCategory}` : 'Products'}
                             </p>
                             <ShopSortSelect currentSort={sortKey} currentCategory={activeCategory} />

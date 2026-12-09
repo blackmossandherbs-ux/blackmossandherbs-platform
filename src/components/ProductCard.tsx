@@ -105,7 +105,7 @@ export default function ProductCard({
                 )}
 
                 <Link href={`/shop/${slug}`}>
-                    <h3 className="font-serif text-2xl font-bold text-white mt-2 mb-4 group-hover:text-secondary-400 transition-colors line-clamp-1">
+                    <h3 className="font-serif text-2xl font-bold text-white mt-2 mb-4 group-hover:text-secondary-400 transition-colors line-clamp-2">
                         {name}
                     </h3>
                 </Link>
@@ -116,7 +116,7 @@ export default function ProductCard({
                             {formatPrice(price)}
                         </span>
                         {compareAtPrice && (
-                            <span className="text-sm text-earth-500 line-through font-medium">
+                            <span className="text-sm text-earth-400 line-through font-medium">
                                 {formatPrice(compareAtPrice)}
                             </span>
                         )}
