@@ -13,7 +13,7 @@
     "db:push": "prisma db push",
     "db:studio": "prisma studio",
     "db:seed": "node prisma/seed.js",
-    "build:worker": "prisma generate && npx opennextjs-cloudflare build",
+    "build:worker": "prisma generate && DATABASE_URL=${DATABASE_URL:-postgresql://build:build@localhost:5432/build} NODE_OPTIONS=--unhandled-rejections=warn npx opennextjs-cloudflare build",
     "pages:build": "npm run build:worker && cp .open-next/worker.js .open-next/_worker.js",
     "preview": "npm run build:worker && npx opennextjs-cloudflare preview",
     "deploy": "npm run build:worker && npx opennextjs-cloudflare deploy",

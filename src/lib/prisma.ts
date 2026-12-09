@@ -3,8 +3,14 @@
  * Black Moss & Herbs Platform - Database Connection
  * Uses the Neon serverless driver adapter so Prisma can run on
  * Cloudflare Workers, where the Rust query engine binary can't run.
+ * Imports the WASM entry (@prisma/client/wasm): its engine runs as
+ * WebAssembly with a no-op platform check (no fs access). The plain
+ * entry would start the Rust engine binary, whose bootstrap calls
+ * fs.readdir — not implemented in Workers. The /edge entry is NOT
+ * used: in Prisma 5.20 it only serves Data Proxy and refuses the
+ * adapter outright.
  */
-import { PrismaClient } from '@prisma/client'
+import { PrismaClient } from '@prisma/client/wasm'
 import { PrismaNeon } from '@prisma/adapter-neon'
 import { Pool } from '@neondatabase/serverless'
 
