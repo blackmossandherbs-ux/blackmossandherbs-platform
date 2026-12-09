@@ -6,7 +6,7 @@
  */
 import { PrismaClient } from '@prisma/client'
 import { PrismaNeon } from '@prisma/adapter-neon'
-import { neon } from '@neondatabase/serverless'
+import { Pool } from '@neondatabase/serverless'
 
 const globalForPrisma = globalThis as unknown as {
     prisma: PrismaClient | undefined
@@ -15,7 +15,7 @@ const globalForPrisma = globalThis as unknown as {
 function createPrismaClient() {
     const url = process.env.DATABASE_URL
     if (url) {
-        const adapter = new PrismaNeon(neon(url))
+        const adapter = new PrismaNeon(new Pool({ connectionString: url }))
         return new PrismaClient({ adapter })
     }
     // No DATABASE_URL (e.g. build-time module analysis): the plain
