@@ -49,3 +49,6 @@ ios/scripts/.env.testflight
 *.dSYM.zip
 *.dSYM
 *.p8
+
+# OpenNext
+.open-next/
