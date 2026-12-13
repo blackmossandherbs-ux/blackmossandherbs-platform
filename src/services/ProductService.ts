@@ -34,6 +34,11 @@ export const HIDDEN_PRODUCT_SLUGS = [
     'iron-vitality-bundle',
     // Sea moss powder — Black only stocks dry sea moss and gel (13 Dec 2026)
     'irish-moss-powder',
+    // Elderberry gel — Black does not stock it; his Purple Moss Ginger
+    // Honey Cinnamon jar takes its place once its database row exists
+    // (same admin/DB step as Ginger & Honey). Hidden meanwhile so the
+    // shop never lists a gel he does not have (13 Dec 2026).
+    'sea-moss-&-elderberry-gel',
 ];
 
 /** Prisma where-fragment excluding everything off sale. Spread into queries. */
