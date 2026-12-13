@@ -39,6 +39,10 @@ export const HIDDEN_PRODUCT_SLUGS = [
     // (same admin/DB step as Ginger & Honey). Hidden meanwhile so the
     // shop never lists a gel he does not have (13 Dec 2026).
     'sea-moss-&-elderberry-gel',
+    // Gel blends Black does not make (13 Dec 2026)
+    'sea-moss-&-burdock-gel',
+    'sea-moss-&-bladderwrack-gel',
+    'full-spectrum-sea-moss-gel',
 ];
 
 /** Prisma where-fragment excluding everything off sale. Spread into queries. */
