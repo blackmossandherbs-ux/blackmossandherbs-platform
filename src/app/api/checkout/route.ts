@@ -8,6 +8,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { getAuthSession } from '@/lib/mobile-auth'
 import { stripe } from '@/lib/stripe'
 import { prisma } from '@/lib/prisma'
+import { HIDDEN_CATEGORIES } from '@/services/ProductService'
 
 export const dynamic = 'force-dynamic'
 
@@ -42,7 +43,7 @@ export async function POST(req: NextRequest) {
         // Authoritative pricing: look up every product by slug from the DB.
         const slugs = lines.map(l => l.slug)
         const products = await prisma.product.findMany({
-            where: { slug: { in: slugs }, active: true },
+            where: { slug: { in: slugs }, active: true, category: { notIn: HIDDEN_CATEGORIES } },
         })
 
         const lineItems = lines.flatMap(line => {

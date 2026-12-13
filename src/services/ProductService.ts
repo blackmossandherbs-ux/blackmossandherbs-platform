@@ -3,6 +3,17 @@
  */
 import { prisma } from '@/lib/prisma';
 
+/**
+ * Categories taken off sale. Products in these categories stay in the
+ * database (and visible in admin) but are hidden from the shop, homepage,
+ * product pages, sitemap and checkout. Remove a category from this list
+ * to put it back on sale.
+ *
+ * Oils and Pantry: Black is not selling these right now (13 Dec 2026) —
+ * listing them would be advertising products he does not currently stock.
+ */
+export const HIDDEN_CATEGORIES = ['Oils', 'Pantry'];
+
 export interface Product {
     id: string;
     name: string;
@@ -42,8 +53,13 @@ export class ProductService {
      */
     static async getProducts(filters?: ProductFilters, sort?: ProductSort): Promise<Product[]> {
         try {
+            if (filters?.category && HIDDEN_CATEGORIES.includes(filters.category)) {
+                return [];
+            }
+
             const where: any = {
                 active: true,
+                category: { notIn: HIDDEN_CATEGORIES },
             };
 
             if (filters?.category && filters.category !== 'All Products') {
@@ -101,7 +117,7 @@ export class ProductService {
     static async getFeaturedProducts(limit = 4): Promise<Product[]> {
         try {
             const products = await prisma.product.findMany({
-                where: { active: true, featured: true },
+                where: { active: true, featured: true, category: { notIn: HIDDEN_CATEGORIES } },
                 take: limit,
                 orderBy: { createdAt: 'desc' },
             });
@@ -133,7 +149,7 @@ export class ProductService {
                 where: { slug },
             });
 
-            if (!product) return null;
+            if (!product || !product.active || HIDDEN_CATEGORIES.includes(product.category)) return null;
 
             let images = product.images;
             if ((product.slug.includes('sea-moss') || product.name.toLowerCase().includes('sea moss')) && !product.images.some(img => img.includes('gold-sea-moss-gel'))) {
@@ -158,7 +174,7 @@ export class ProductService {
     static async getCategories(): Promise<string[]> {
         try {
             const products = await prisma.product.findMany({
-                where: { active: true },
+                where: { active: true, category: { notIn: HIDDEN_CATEGORIES } },
                 select: { category: true },
                 distinct: ['category'],
             });
@@ -190,7 +206,7 @@ export class ProductService {
         try {
             const grouped = await prisma.product.groupBy({
                 by: ['category'],
-                where: { active: true },
+                where: { active: true, category: { notIn: HIDDEN_CATEGORIES } },
                 _count: { _all: true },
             });
 
