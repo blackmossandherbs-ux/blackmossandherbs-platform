@@ -1,6 +1,6 @@
 import { MetadataRoute } from 'next'
 import { prisma } from '@/lib/prisma'
-import { HIDDEN_CATEGORIES } from '@/services/ProductService'
+import { HIDDEN_CATEGORIES, HIDDEN_PRODUCT_SLUGS } from '@/services/ProductService'
 
 const BASE_URL = 'https://blackmossandherbs.com'
 
@@ -37,7 +37,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // the static sitemap rather than throwing.
     try {
         const [products, posts] = await Promise.all([
-            prisma.product.findMany({ where: { active: true, category: { notIn: HIDDEN_CATEGORIES } }, select: { slug: true, updatedAt: true } }),
+            prisma.product.findMany({ where: { active: true, category: { notIn: HIDDEN_CATEGORIES }, slug: { notIn: HIDDEN_PRODUCT_SLUGS } }, select: { slug: true, updatedAt: true } }),
             prisma.blogPost.findMany({ where: { published: true }, select: { slug: true, updatedAt: true } }),
         ])
 

@@ -14,6 +14,19 @@ import { prisma } from '@/lib/prisma';
  */
 export const HIDDEN_CATEGORIES = ['Oils', 'Pantry'];
 
+/**
+ * Individual products taken off sale the same way. These four bundles
+ * promise oil/pantry items inside (Batana Oil, Oregano Oil, Black Seed
+ * Oil, spelt/fonio/agave), so they came down with those categories on
+ * 13 Dec 2026 at Black's instruction. Remove a slug to restore it.
+ */
+export const HIDDEN_PRODUCT_SLUGS = [
+    'hair-growth-max',
+    'immune-fortress',
+    'kings-kit',
+    'alkaline-kitchen',
+];
+
 export interface Product {
     id: string;
     name: string;
@@ -60,6 +73,7 @@ export class ProductService {
             const where: any = {
                 active: true,
                 category: { notIn: HIDDEN_CATEGORIES },
+                slug: { notIn: HIDDEN_PRODUCT_SLUGS },
             };
 
             if (filters?.category && filters.category !== 'All Products') {
@@ -117,7 +131,7 @@ export class ProductService {
     static async getFeaturedProducts(limit = 4): Promise<Product[]> {
         try {
             const products = await prisma.product.findMany({
-                where: { active: true, featured: true, category: { notIn: HIDDEN_CATEGORIES } },
+                where: { active: true, featured: true, category: { notIn: HIDDEN_CATEGORIES }, slug: { notIn: HIDDEN_PRODUCT_SLUGS } },
                 take: limit,
                 orderBy: { createdAt: 'desc' },
             });
@@ -149,7 +163,7 @@ export class ProductService {
                 where: { slug },
             });
 
-            if (!product || !product.active || HIDDEN_CATEGORIES.includes(product.category)) return null;
+            if (!product || !product.active || HIDDEN_CATEGORIES.includes(product.category) || HIDDEN_PRODUCT_SLUGS.includes(product.slug)) return null;
 
             let images = product.images;
             if ((product.slug.includes('sea-moss') || product.name.toLowerCase().includes('sea moss')) && !product.images.some(img => img.includes('gold-sea-moss-gel'))) {
@@ -206,14 +220,14 @@ export class ProductService {
         try {
             const grouped = await prisma.product.groupBy({
                 by: ['category'],
-                where: { active: true, category: { notIn: HIDDEN_CATEGORIES } },
+                where: { active: true, category: { notIn: HIDDEN_CATEGORIES }, slug: { notIn: HIDDEN_PRODUCT_SLUGS } },
                 _count: { _all: true },
             });
 
             const showcase = await Promise.all(
                 grouped.map(async (g) => {
                     const sample = await prisma.product.findFirst({
-                        where: { active: true, category: g.category, images: { isEmpty: false } },
+                        where: { active: true, category: g.category, slug: { notIn: HIDDEN_PRODUCT_SLUGS }, images: { isEmpty: false } },
                         select: { images: true },
                         orderBy: { featured: 'desc' },
                     });
