@@ -4,28 +4,53 @@
 import { prisma } from '@/lib/prisma';
 
 /**
- * Categories taken off sale. Products in these categories stay in the
- * database (and visible in admin) but are hidden from the shop, homepage,
- * product pages, sitemap and checkout. Remove a category from this list
- * to put it back on sale.
+ * Products taken off sale. They stay in the database (and visible in
+ * admin) but are hidden from the shop, homepage, product pages, sitemap
+ * and checkout. Remove an entry from these lists to put it back on sale.
  *
- * Oils and Pantry: Black is not selling these right now (13 Dec 2026) —
- * listing them would be advertising products he does not currently stock.
+ * Black's instruction, 13 Dec 2026: he does not currently stock oils,
+ * pantry goods, supplements or capsules, so listing them would be
+ * advertising products he does not have.
  */
-export const HIDDEN_CATEGORIES = ['Oils', 'Pantry'];
+export const HIDDEN_CATEGORIES = ['Oils', 'Pantry', 'Supplements'];
+
+/** Any product whose name contains one of these terms is off sale. */
+export const HIDDEN_NAME_TERMS = ['Capsules'];
 
 /**
- * Individual products taken off sale the same way. These four bundles
- * promise oil/pantry items inside (Batana Oil, Oregano Oil, Black Seed
- * Oil, spelt/fonio/agave), so they came down with those categories on
- * 13 Dec 2026 at Black's instruction. Remove a slug to restore it.
+ * Individual products taken off sale the same way: bundles that promise
+ * oil, pantry, capsule or supplement items inside them.
  */
 export const HIDDEN_PRODUCT_SLUGS = [
+    // Oil/pantry bundles
     'hair-growth-max',
     'immune-fortress',
     'kings-kit',
     'alkaline-kitchen',
+    // Capsule/supplement bundles
+    'starter-kit',
+    'full-body-detox',
+    'womb-wellness',
+    'iron-vitality-bundle',
 ];
+
+/** Prisma where-fragment excluding everything off sale. Spread into queries. */
+export const OFF_SALE_EXCLUSIONS = {
+    category: { notIn: HIDDEN_CATEGORIES },
+    slug: { notIn: HIDDEN_PRODUCT_SLUGS },
+    NOT: HIDDEN_NAME_TERMS.map(term => ({
+        name: { contains: term, mode: 'insensitive' as const },
+    })),
+};
+
+/** True when a product is off sale under the rules above. */
+export function isOffSale(product: { category: string; slug: string; name: string }): boolean {
+    return (
+        HIDDEN_CATEGORIES.includes(product.category) ||
+        HIDDEN_PRODUCT_SLUGS.includes(product.slug) ||
+        HIDDEN_NAME_TERMS.some(term => product.name.toLowerCase().includes(term.toLowerCase()))
+    );
+}
 
 export interface Product {
     id: string;
@@ -72,8 +97,7 @@ export class ProductService {
 
             const where: any = {
                 active: true,
-                category: { notIn: HIDDEN_CATEGORIES },
-                slug: { notIn: HIDDEN_PRODUCT_SLUGS },
+                ...OFF_SALE_EXCLUSIONS,
             };
 
             if (filters?.category && filters.category !== 'All Products') {
@@ -131,7 +155,7 @@ export class ProductService {
     static async getFeaturedProducts(limit = 4): Promise<Product[]> {
         try {
             const products = await prisma.product.findMany({
-                where: { active: true, featured: true, category: { notIn: HIDDEN_CATEGORIES }, slug: { notIn: HIDDEN_PRODUCT_SLUGS } },
+                where: { active: true, featured: true, ...OFF_SALE_EXCLUSIONS },
                 take: limit,
                 orderBy: { createdAt: 'desc' },
             });
@@ -163,7 +187,7 @@ export class ProductService {
                 where: { slug },
             });
 
-            if (!product || !product.active || HIDDEN_CATEGORIES.includes(product.category) || HIDDEN_PRODUCT_SLUGS.includes(product.slug)) return null;
+            if (!product || !product.active || isOffSale(product)) return null;
 
             let images = product.images;
             if ((product.slug.includes('sea-moss') || product.name.toLowerCase().includes('sea moss')) && !product.images.some(img => img.includes('gold-sea-moss-gel'))) {
@@ -188,7 +212,7 @@ export class ProductService {
     static async getCategories(): Promise<string[]> {
         try {
             const products = await prisma.product.findMany({
-                where: { active: true, category: { notIn: HIDDEN_CATEGORIES } },
+                where: { active: true, ...OFF_SALE_EXCLUSIONS },
                 select: { category: true },
                 distinct: ['category'],
             });
@@ -220,14 +244,14 @@ export class ProductService {
         try {
             const grouped = await prisma.product.groupBy({
                 by: ['category'],
-                where: { active: true, category: { notIn: HIDDEN_CATEGORIES }, slug: { notIn: HIDDEN_PRODUCT_SLUGS } },
+                where: { active: true, ...OFF_SALE_EXCLUSIONS },
                 _count: { _all: true },
             });
 
             const showcase = await Promise.all(
                 grouped.map(async (g) => {
                     const sample = await prisma.product.findFirst({
-                        where: { active: true, category: g.category, slug: { notIn: HIDDEN_PRODUCT_SLUGS }, images: { isEmpty: false } },
+                        where: { active: true, ...OFF_SALE_EXCLUSIONS, category: g.category, images: { isEmpty: false } },
                         select: { images: true },
                         orderBy: { featured: 'desc' },
                     });
