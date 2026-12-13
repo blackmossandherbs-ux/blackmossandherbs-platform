@@ -12,7 +12,7 @@ export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
     title: 'Shop - Black Moss & Herbs',
-    description: 'Browse our premium selection of herbal wellness products, supplements, and natural remedies.',
+    description: 'Browse our premium selection of sea moss, herbs, and natural remedies.',
 }
 
 import { ProductService, ProductSort } from '@/services/ProductService'
@@ -49,7 +49,7 @@ export default async function ShopPage({
                 <div className="mb-12">
                     <h1 className="section-title">Shop Herbal Products</h1>
                     <p className="section-subtitle">
-                        Premium quality herbs and supplements for your wellness journey
+                        Premium quality sea moss and herbs for your wellness journey.
                     </p>
                 </div>
 

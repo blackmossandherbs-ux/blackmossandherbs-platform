@@ -9,13 +9,13 @@ import { prisma } from '@/lib/prisma';
  * and checkout. Remove an entry from these lists to put it back on sale.
  *
  * Black's instruction, 13 Dec 2026: he does not currently stock oils,
- * pantry goods, supplements or capsules, so listing them would be
- * advertising products he does not have.
+ * pantry goods, supplements, capsules or powders, so listing them would
+ * be advertising products he does not have.
  */
 export const HIDDEN_CATEGORIES = ['Oils', 'Pantry', 'Supplements'];
 
 /** Any product whose name contains one of these terms is off sale. */
-export const HIDDEN_NAME_TERMS = ['Capsules'];
+export const HIDDEN_NAME_TERMS = ['Capsules', 'Powder'];
 
 /**
  * Individual products taken off sale the same way: bundles that promise
