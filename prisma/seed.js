@@ -31,14 +31,25 @@ function createVariant(baseName, type, price, image, category, benefits) {
 
 const products = [
     // --- SEA MOSS (The Core) ---
-    createVariant('Sea Moss Gold', 'Gel', 29.99, '/images/sea_moss_gold.webp', 'Sea Moss', 'Contains 92 minerals. Daily immune support.'),
+    createVariant('Sea Moss Gold', 'Gel', 29.99, '/images/products/raw-golden-sea-moss-gel.jpg', 'Sea Moss', 'Contains 92 minerals. Daily immune support.'),
     createVariant('Purple Sea Moss', 'Gel', 34.99, '/images/sea_moss_purple.webp', 'Sea Moss', 'Rich in anthocyanins and antioxidants.'),
     createVariant('Full Spectrum Sea Moss', 'Gel', 39.99, '/images/sea_moss_gold.webp', 'Sea Moss', 'Gold, Purple, and Green blend for maximum potency.'),
     createVariant('Sea Moss & Bladderwrack', 'Gel', 32.99, '/images/sea_moss_gold.webp', 'Sea Moss', 'Two iodine-rich seaweeds — check "The Research" below before taking daily, especially alongside other iodine sources.'),
     createVariant('Sea Moss & Burdock', 'Gel', 32.99, '/images/sea_moss_gold.webp', 'Sea Moss', 'Blood purifying blend.'),
     createVariant('Sea Moss & Elderberry', 'Gel', 34.99, '/images/sea_moss_purple.webp', 'Sea Moss', 'Immune defense blend.'),
-    createVariant('Mango Infused Sea Moss', 'Gel', 34.99, '/images/sea_moss_gold.webp', 'Sea Moss', 'Tropical flavor with mineral benefits.'),
-    createVariant('Strawberry Infused Sea Moss', 'Gel', 34.99, '/images/sea_moss_purple.webp', 'Sea Moss', 'Berry antioxidant boost.'),
+    createVariant('Mango Infused Sea Moss', 'Gel', 34.99, '/images/products/mango-sea-moss-gel.jpg', 'Sea Moss', 'Tropical flavor with mineral benefits.'),
+    createVariant('Strawberry Infused Sea Moss', 'Gel', 34.99, '/images/products/strawberry-sea-moss-gel.jpg', 'Sea Moss', 'Berry antioxidant boost.'),
+    { // Black's own jar line, added 13 Dec 2026. Manual entry: createVariant would put an ampersand in the slug.
+        name: 'Ginger & Honey Sea Moss Gel',
+        slug: 'ginger-honey-sea-moss-gel',
+        images: ['/images/products/ginger-honey-sea-moss-gel.jpg'],
+        price: 34.99,
+        category: 'Sea Moss',
+        description: 'Wildcrafted golden sea moss gel blended with ginger and honey, made in small batches. Keep refrigerated and use within 1 to 2 weeks, or freeze if correctly sealed. Sea moss is a genuinely mineral-dense seaweed with real published research behind it — and a real iodine consideration worth knowing before you take it daily. See "The Research" on this page for both sides.',
+        stock: 50,
+        type: 'PHYSICAL',
+        featured: false
+    },
 
     createVariant('Sea Moss', 'Capsules', 24.99, '/images/herbal_capsules.webp', 'Sea Moss', 'Convenient daily mineral intake.'),
     createVariant('Purple Sea Moss', 'Capsules', 29.99, '/images/herbal_capsules.webp', 'Sea Moss', 'Antioxidant rich capsules.'),

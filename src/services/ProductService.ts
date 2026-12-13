@@ -52,6 +52,27 @@ export function isOffSale(product: { category: string; slug: string; name: strin
     );
 }
 
+/**
+ * Real product photos that replace the generic seeded images, keyed by
+ * product slug. Black's own sea moss gel jars, photographed 13 Dec 2026
+ * and cleaned up into studio shots the same night. The override photo is
+ * shown first; the seeded image stays behind it in the gallery. Once the
+ * database rows carry these paths, this map can go.
+ */
+export const PRODUCT_IMAGE_OVERRIDES: Record<string, string> = {
+    'mango-infused-sea-moss-gel': '/images/products/mango-sea-moss-gel.jpg',
+    'strawberry-infused-sea-moss-gel': '/images/products/strawberry-sea-moss-gel.jpg',
+    'sea-moss-gold-gel': '/images/products/raw-golden-sea-moss-gel.jpg',
+    'ginger-honey-sea-moss-gel': '/images/products/ginger-honey-sea-moss-gel.jpg',
+};
+
+/** Product images with any real-photo override moved to the front. */
+export function withProductImages(product: { slug: string; images: string[] }): string[] {
+    const override = PRODUCT_IMAGE_OVERRIDES[product.slug];
+    if (!override) return product.images;
+    return [override, ...product.images.filter(img => img !== override)];
+}
+
 export interface Product {
     id: string;
     name: string;
@@ -128,10 +149,7 @@ export class ProductService {
             });
 
             return products.map(p => {
-                let images = p.images;
-                if ((p.slug.includes('sea-moss') || p.name.toLowerCase().includes('sea moss')) && !p.images.some(img => img.includes('gold-sea-moss-gel'))) {
-                    images = ['/images/products/gold-sea-moss-gel.png', ...p.images];
-                }
+                const images = withProductImages(p);
 
                 return {
                     ...p,
@@ -161,10 +179,7 @@ export class ProductService {
             });
 
             return products.map(p => {
-                let images = p.images;
-                if ((p.slug.includes('sea-moss') || p.name.toLowerCase().includes('sea moss')) && !p.images.some(img => img.includes('gold-sea-moss-gel'))) {
-                    images = ['/images/products/gold-sea-moss-gel.png', ...p.images];
-                }
+                const images = withProductImages(p);
                 return {
                     ...p,
                     price: Number(p.price),
@@ -189,10 +204,7 @@ export class ProductService {
 
             if (!product || !product.active || isOffSale(product)) return null;
 
-            let images = product.images;
-            if ((product.slug.includes('sea-moss') || product.name.toLowerCase().includes('sea moss')) && !product.images.some(img => img.includes('gold-sea-moss-gel'))) {
-                images = ['/images/products/gold-sea-moss-gel.png', ...product.images];
-            }
+            const images = withProductImages(product);
 
             return {
                 ...product,
