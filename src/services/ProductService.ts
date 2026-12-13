@@ -64,6 +64,8 @@ export const PRODUCT_IMAGE_OVERRIDES: Record<string, string> = {
     'strawberry-infused-sea-moss-gel': '/images/products/strawberry-sea-moss-gel.jpg',
     'sea-moss-gold-gel': '/images/products/raw-golden-sea-moss-gel.jpg',
     'ginger-honey-sea-moss-gel': '/images/products/ginger-honey-sea-moss-gel.jpg',
+    'purple-sea-moss-gel': '/images/products/raw-purple-moss-gel.jpg',
+    'purple-moss-ginger-honey-cinnamon-gel': '/images/products/purple-moss-ginger-honey-cinnamon-gel.jpg',
 };
 
 /** Product images with any real-photo override moved to the front. */

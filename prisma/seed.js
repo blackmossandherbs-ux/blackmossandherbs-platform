@@ -32,7 +32,7 @@ function createVariant(baseName, type, price, image, category, benefits) {
 const products = [
     // --- SEA MOSS (The Core) ---
     createVariant('Sea Moss Gold', 'Gel', 29.99, '/images/products/raw-golden-sea-moss-gel.jpg', 'Sea Moss', 'Contains 92 minerals. Daily immune support.'),
-    createVariant('Purple Sea Moss', 'Gel', 34.99, '/images/sea_moss_purple.webp', 'Sea Moss', 'Rich in anthocyanins and antioxidants.'),
+    createVariant('Purple Sea Moss', 'Gel', 34.99, '/images/products/raw-purple-moss-gel.jpg', 'Sea Moss', 'Rich in anthocyanins and antioxidants.'),
     createVariant('Full Spectrum Sea Moss', 'Gel', 39.99, '/images/sea_moss_gold.webp', 'Sea Moss', 'Gold, Purple, and Green blend for maximum potency.'),
     createVariant('Sea Moss & Bladderwrack', 'Gel', 32.99, '/images/sea_moss_gold.webp', 'Sea Moss', 'Two iodine-rich seaweeds — check "The Research" below before taking daily, especially alongside other iodine sources.'),
     createVariant('Sea Moss & Burdock', 'Gel', 32.99, '/images/sea_moss_gold.webp', 'Sea Moss', 'Blood purifying blend.'),
@@ -46,6 +46,17 @@ const products = [
         price: 34.99,
         category: 'Sea Moss',
         description: 'Wildcrafted golden sea moss gel blended with ginger and honey, made in small batches. Keep refrigerated and use within 1 to 2 weeks, or freeze if correctly sealed. Sea moss is a genuinely mineral-dense seaweed with real published research behind it — and a real iodine consideration worth knowing before you take it daily. See "The Research" on this page for both sides.',
+        stock: 50,
+        type: 'PHYSICAL',
+        featured: false
+    },
+    { // Black's own jar line, added 13 Dec 2026.
+        name: 'Purple Moss Ginger Honey Cinnamon Gel',
+        slug: 'purple-moss-ginger-honey-cinnamon-gel',
+        images: ['/images/products/purple-moss-ginger-honey-cinnamon-gel.jpg'],
+        price: 34.99,
+        category: 'Sea Moss',
+        description: 'Wildcrafted purple sea moss gel blended with ginger, honey and cinnamon, made in small batches. Keep refrigerated and use within 1 to 2 weeks, or freeze if correctly sealed. Sea moss is a genuinely mineral-dense seaweed with real published research behind it — and a real iodine consideration worth knowing before you take it daily. See "The Research" on this page for both sides.',
         stock: 50,
         type: 'PHYSICAL',
         featured: false
