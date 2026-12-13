@@ -32,6 +32,8 @@ export const HIDDEN_PRODUCT_SLUGS = [
     'full-body-detox',
     'womb-wellness',
     'iron-vitality-bundle',
+    // Sea moss powder — Black only stocks dry sea moss and gel (13 Dec 2026)
+    'irish-moss-powder',
 ];
 
 /** Prisma where-fragment excluding everything off sale. Spread into queries. */
