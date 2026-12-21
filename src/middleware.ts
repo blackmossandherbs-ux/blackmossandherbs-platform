@@ -11,9 +11,9 @@ export default async function middleware(req: NextRequest) {
     const host = req.headers.get("host");
     const url = req.nextUrl;
 
-    // Domain Redirection Strategy for .co.uk and .info
-    if (host && (host.includes("blackmossandherbs.co.uk") || host.includes("blackmossandherbs.info"))) {
-        return NextResponse.redirect(new URL(`https://blackmossandherbs.com${url.pathname}`, req.url));
+    // All domains canonicalise to the main domain (Black, 21 Dec 2026)
+    if (host && (host.startsWith("www.") || host.includes("blackmossandherbs.co.uk") || host.includes("blackmossandherbs.info"))) {
+        return NextResponse.redirect(new URL(`https://blackmossandherbs.com${url.pathname}${url.search}`, req.url), 301);
     }
     
     // Bearer token validation for API routes
