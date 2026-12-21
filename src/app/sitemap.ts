@@ -1,5 +1,6 @@
 import { MetadataRoute } from 'next'
 import { ProductService } from '@/services/ProductService'
+import { BlogService } from '@/services/BlogService'
 
 const BASE_URL = 'https://blackmossandherbs.com'
 
@@ -39,5 +40,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         changeFrequency: 'weekly' as const,
         priority: 0.9,
     }))
-    return [...routes, ...productRoutes]
+    const posts = await BlogService.getAllPosts()
+    const blogRoutes = posts.map((post) => ({
+        url: `${BASE_URL}/blog/${post.slug}`,
+        lastModified: post.updatedAt,
+        changeFrequency: 'monthly' as const,
+        priority: 0.7,
+    }))
+    return [...routes, ...productRoutes, ...blogRoutes]
 }

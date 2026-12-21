@@ -17,7 +17,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return {
         title: `${post.title} - Black Moss & Herbs`,
         description: post.excerpt,
+        alternates: { canonical: `https://blackmossandherbs.com/blog/${post.slug}` },
         openGraph: {
+            title: `${post.title} - Black Moss & Herbs`,
+            description: post.excerpt,
+            url: `https://blackmossandherbs.com/blog/${post.slug}`,
+            type: 'article',
             images: post.coverImage ? [post.coverImage] : []
         }
     }
@@ -83,7 +88,7 @@ export default async function BlogPostPage({ params }: Props) {
                            SAFEGUARD: In a real "Enterprise" app, use a sanitizer library like 'dompurify' 
                            before rendering HTML from DB. For now, trusting Admin input.
                         */}
-                        <div dangerouslySetInnerHTML={{ __html: post.content }} />
+                        {post.content.split(/\n\n+/).map((paragraph, i) => (<p key={i}>{paragraph}</p>))}
                     </div>
 
                     <hr className="my-12 border-earth-200" />

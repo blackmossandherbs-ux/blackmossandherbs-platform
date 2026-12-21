@@ -23,7 +23,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return {
         title: `${post.title} - Black Moss & Herbs`,
         description: post.excerpt,
-        openGraph: { images: post.coverImage ? [post.coverImage] : [] }
+        alternates: { canonical: `https://blackmossandherbs.com/blog/${post.slug}` },
+        openGraph: { title: `${post.title} - Black Moss & Herbs`, description: post.excerpt, url: `https://blackmossandherbs.com/blog/${post.slug}`, type: 'article', images: post.coverImage ? [post.coverImage] : [] }
     }
 }
 
@@ -108,7 +109,7 @@ export default async function WisdomBlogPostPage({ params }: Props) {
                         prose-a:text-amber-400 prose-a:no-underline hover:prose-a:text-amber-300
                         prose-blockquote:border-amber-500/30 prose-blockquote:text-amber-400/70 prose-blockquote:italic
                         prose-li:text-stone-300">
-                        <div dangerouslySetInnerHTML={{ __html: post.content }} />
+                        {post.content.split(/\n\n+/).map((paragraph, i) => (<p key={i}>{paragraph}</p>))}
                     </div>
 
                     <div className="mt-16 pt-10 border-t border-stone-800 flex items-center justify-between">

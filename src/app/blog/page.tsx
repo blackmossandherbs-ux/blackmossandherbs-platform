@@ -13,6 +13,12 @@ export const dynamic = 'force-dynamic'
 export const metadata: Metadata = {
     title: 'The Journal - Black Moss & Herbs',
     description: 'A curated stream of botanical wisdom, alchemical research, and biological reporting.',
+    alternates: { canonical: 'https://blackmossandherbs.com/blog' },
+    openGraph: {
+        title: 'The Journal - Black Moss & Herbs',
+        description: 'A curated stream of botanical wisdom, alchemical research, and biological reporting.',
+        url: 'https://blackmossandherbs.com/blog',
+    },
 }
 
 async function getPosts() {
