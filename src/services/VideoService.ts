@@ -1,22 +1,5 @@
-/**
- * HECTIC Intellectual Property - Copyright 2024
- * Black Moss & Herbs Platform - Video Service
- */
-import { prisma } from '@/lib/prisma';
-
+/** See BlogService — no external database dependency for public pages. */
 export class VideoService {
-    static async getLatestVideos(limit = 1) {
-        return prisma.video.findMany({
-            where: { published: true },
-            orderBy: { createdAt: 'desc' },
-            take: limit
-        });
-    }
-
-    static async getAllVideos() {
-        return prisma.video.findMany({
-            where: { published: true },
-            orderBy: { createdAt: 'desc' }
-        });
-    }
+    static async getLatestVideos(_limit = 1): Promise<any[]> { return []; }
+    static async getAllVideos(): Promise<any[]> { return []; }
 }

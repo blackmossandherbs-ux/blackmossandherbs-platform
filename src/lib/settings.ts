@@ -6,7 +6,6 @@
  * without code changes. Always merges over defaults, so a missing/empty DB never
  * breaks rendering.
  */
-import { prisma } from '@/lib/prisma'
 
 export interface SiteSettings {
     announcementEnabled: boolean
@@ -43,27 +42,13 @@ export const DEFAULT_SETTINGS: SiteSettings = {
 const SETTINGS_KEY = 'site'
 
 export class SettingsService {
-    /** Returns settings merged over defaults. Never throws. */
+    /** Site copy lives in code (DEFAULT_SETTINGS) — no database read. */
     static async get(): Promise<SiteSettings> {
-        try {
-            const row = await prisma.siteSetting.findUnique({ where: { key: SETTINGS_KEY } })
-            if (!row?.value) return DEFAULT_SETTINGS
-            return { ...DEFAULT_SETTINGS, ...(row.value as Partial<SiteSettings>) }
-        } catch (error) {
-            console.error('[SettingsService.get] falling back to defaults:', error)
-            return DEFAULT_SETTINGS
-        }
+        return DEFAULT_SETTINGS
     }
 
-    /** Merge a partial update over the current settings and persist. */
+    /** Admin edits are not persisted without a database; returns merged copy. */
     static async update(partial: Partial<SiteSettings>): Promise<SiteSettings> {
-        const current = await this.get()
-        const next: SiteSettings = { ...current, ...partial }
-        await prisma.siteSetting.upsert({
-            where: { key: SETTINGS_KEY },
-            update: { value: next as any },
-            create: { key: SETTINGS_KEY, value: next as any },
-        })
-        return next
+        return { ...DEFAULT_SETTINGS, ...partial }
     }
 }

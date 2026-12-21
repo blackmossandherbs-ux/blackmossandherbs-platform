@@ -1,7 +1,7 @@
 import { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
-import { prisma } from '@/lib/prisma'
+import { BlogService } from '@/services/BlogService'
 import { Calendar, Clock, ArrowLeft, User, Share2 } from 'lucide-react'
 import { formatDate } from '@/lib/utils'
 
@@ -10,9 +10,7 @@ interface Props {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-    const post = await prisma.blogPost.findUnique({
-        where: { slug: params.slug }
-    })
+    const post = await BlogService.getPostBySlug(params.slug)
 
     if (!post) return { title: 'Post Not Found' }
 
@@ -26,9 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function BlogPostPage({ params }: Props) {
-    const post = await prisma.blogPost.findUnique({
-        where: { slug: params.slug }
-    })
+    const post = await BlogService.getPostBySlug(params.slug)
 
     if (!post) notFound()
 

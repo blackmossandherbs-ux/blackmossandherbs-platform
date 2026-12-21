@@ -6,7 +6,7 @@ import { Metadata } from 'next'
 import Link from 'next/link'
 import { Calendar, Clock, ArrowRight, Sparkles, Leaf } from 'lucide-react'
 import { formatDate } from '@/lib/utils'
-import { prisma } from '@/lib/prisma'
+import { BlogService } from '@/services/BlogService'
 
 export const dynamic = 'force-dynamic'
 
@@ -16,11 +16,7 @@ export const metadata: Metadata = {
 }
 
 async function getPosts() {
-    return await prisma.blogPost.findMany({
-        where: { published: true },
-        orderBy: { publishedAt: 'desc' },
-        take: 12
-    })
+    return BlogService.getAllPosts()
 }
 
 export default async function BlogPage() {

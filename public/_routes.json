@@ -1,1 +1,1 @@
-{"exclude":["/_next/static/*","/brand/*","/images/*","/patterns/*"],"include":["/*"],"version":1}
+{"exclude": ["/_next/static/*", "/brand/*", "/images/*", "/patterns/*", "/favicon.svg"], "include": ["/*"], "version": 1}

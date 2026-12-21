@@ -2,7 +2,7 @@ import { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import Image from 'next/image'
-import { prisma } from '@/lib/prisma'
+import { BlogService } from '@/services/BlogService'
 import { ArrowLeft, Calendar, Clock, Share2 } from 'lucide-react'
 import { formatDate } from '@/lib/utils'
 
@@ -18,7 +18,7 @@ const PERSONA_LABELS: Record<string, { name: string; role: string }> = {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-    const post = await prisma.blogPost.findUnique({ where: { slug: params.slug } })
+    const post = await BlogService.getPostBySlug(params.slug)
     if (!post) return { title: 'Article Not Found' }
     return {
         title: `${post.title} - Black Moss & Herbs`,
@@ -28,21 +28,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function WisdomBlogPostPage({ params }: Props) {
-    const post = await prisma.blogPost.findUnique({
-        where: { slug: params.slug, published: true }
-    })
+    const post = await BlogService.getPostBySlug(params.slug)
 
     if (!post) notFound()
 
     const persona = post.authorPersona ? PERSONA_LABELS[post.authorPersona] : null
 
     // Related articles
-    const related = await prisma.blogPost.findMany({
-        where: { published: true, category: post.category, id: { not: post.id } },
-        take: 3,
-        orderBy: { createdAt: 'desc' },
-        select: { title: true, slug: true, excerpt: true, category: true, createdAt: true }
-    })
+    const related: any[] = []
 
     return (
         <div className="min-h-screen bg-stone-950 pb-32 relative overflow-hidden">

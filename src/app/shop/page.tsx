@@ -13,6 +13,7 @@ export const dynamic = 'force-dynamic'
 export const metadata: Metadata = {
     title: 'Shop - Black Moss & Herbs',
     description: 'Browse our premium selection of sea moss, herbs, and natural remedies.',
+    alternates: { canonical: '/shop' },
 }
 
 import { ProductService, ProductSort } from '@/services/ProductService'

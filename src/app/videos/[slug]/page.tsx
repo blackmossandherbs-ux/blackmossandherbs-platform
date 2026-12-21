@@ -2,7 +2,7 @@ import { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import Image from 'next/image'
-import { prisma } from '@/lib/prisma'
+import { VideoService } from '@/services/VideoService'
 import { ArrowLeft, Eye, Clock, Play } from 'lucide-react'
 
 interface Props {
@@ -16,7 +16,7 @@ function formatDuration(seconds: number): string {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-    const video = await prisma.video.findUnique({ where: { slug: params.slug } })
+    const video = (await VideoService.getAllVideos()).find((v:any)=>v.slug===params.slug) ?? null
     if (!video) return { title: 'Video Not Found' }
     return {
         title: `${video.title} - Black Moss & Herbs`,
@@ -26,24 +26,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function VideoPage({ params }: Props) {
-    const video = await prisma.video.findUnique({
-        where: { slug: params.slug, published: true }
-    })
+    const video = (await VideoService.getAllVideos()).find((v:any)=>v.slug===params.slug) ?? null
 
     if (!video) notFound()
 
-    // Increment views (fire-and-forget)
-    prisma.video.update({
-        where: { id: video.id },
-        data: { views: { increment: 1 } }
-    }).catch(() => {})
 
     // Related videos
-    const related = await prisma.video.findMany({
-        where: { published: true, category: video.category, id: { not: video.id } },
-        take: 3,
-        orderBy: { views: 'desc' }
-    })
+    const related: any[] = []
 
     return (
         <div className="py-12 bg-earth-950 min-h-screen">

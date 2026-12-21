@@ -29,7 +29,9 @@ const SITE_TITLE = 'Black Moss & Herbs - Global Herbal Wellness Platform'
 const SITE_DESCRIPTION = 'Premium herbal wellness products, subscriptions, digital resources, and holistic health consultations. Your trusted source for natural healing.'
 
 export const metadata: Metadata = {
-    metadataBase: new URL(SITE_URL),
+    metadataBase: new URL('https://blackmossandherbs.com'),
+    alternates: { canonical: '/' },
+    icons: { icon: '/favicon.svg', shortcut: '/favicon.svg', apple: '/favicon.svg' },
     title: {
         default: SITE_TITLE,
         template: '%s | Black Moss & Herbs',
