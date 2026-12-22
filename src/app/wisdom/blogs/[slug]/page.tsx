@@ -109,7 +109,21 @@ export default async function WisdomBlogPostPage({ params }: Props) {
                         prose-a:text-amber-400 prose-a:no-underline hover:prose-a:text-amber-300
                         prose-blockquote:border-amber-500/30 prose-blockquote:text-amber-400/70 prose-blockquote:italic
                         prose-li:text-stone-300">
-                        {post.content.split(/\n\n+/).map((paragraph, i) => paragraph === 'The first soak' ? (<h2 key={i} className="underline">{paragraph}</h2>) : (<p key={i}>{paragraph}</p>))}
+                        {post.content.split(/\n\n+/).map((paragraph, i) => {
+                            const inline = (post as any).inlineImages?.filter((img: any) => paragraph.startsWith(img.afterParagraphStartingWith)) || []
+                            return (
+                                <div key={i}>
+                                    {paragraph === 'The first soak' ? (<h2 className="underline">{paragraph}</h2>) : (<p>{paragraph}</p>)}
+                                    {inline.map((img: any) => (
+                                        <figure key={img.src} className="my-8">
+                                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                                            <img src={img.src} alt={img.alt} loading="lazy" className="w-full rounded-2xl object-cover" />
+                                            <figcaption className="mt-2 text-sm opacity-70">{img.caption}</figcaption>
+                                        </figure>
+                                    ))}
+                                </div>
+                            )
+                        })}
                     </div>
 
                     <div className="mt-16 pt-10 border-t border-stone-800 flex items-center justify-between">

@@ -88,7 +88,21 @@ export default async function BlogPostPage({ params }: Props) {
                            SAFEGUARD: In a real "Enterprise" app, use a sanitizer library like 'dompurify' 
                            before rendering HTML from DB. For now, trusting Admin input.
                         */}
-                        {post.content.split(/\n\n+/).map((paragraph, i) => paragraph === 'The first soak' ? (<h2 key={i} className="underline">{paragraph}</h2>) : (<p key={i}>{paragraph}</p>))}
+                        {post.content.split(/\n\n+/).map((paragraph, i) => {
+                            const inline = (post as any).inlineImages?.filter((img: any) => paragraph.startsWith(img.afterParagraphStartingWith)) || []
+                            return (
+                                <div key={i}>
+                                    {paragraph === 'The first soak' ? (<h2 className="underline">{paragraph}</h2>) : (<p>{paragraph}</p>)}
+                                    {inline.map((img: any) => (
+                                        <figure key={img.src} className="my-8">
+                                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                                            <img src={img.src} alt={img.alt} loading="lazy" className="w-full rounded-2xl object-cover" />
+                                            <figcaption className="mt-2 text-sm opacity-70">{img.caption}</figcaption>
+                                        </figure>
+                                    ))}
+                                </div>
+                            )
+                        })}
                     </div>
 
                     <hr className="my-12 border-earth-200" />
