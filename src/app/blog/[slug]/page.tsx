@@ -79,11 +79,11 @@ export default async function BlogPostPage({ params }: Props) {
             {/* Content Body */}
             <div className="container max-w-3xl -mt-10 relative z-10">
                 <div className="card p-8 md:p-12 bg-white shadow-xl">
-                    <p className="text-xl font-serif text-earth-700 italic border-l-4 border-secondary-500 pl-6 mb-10 leading-relaxed">
+                    <p className="text-xl font-serif text-black italic border-l-4 border-secondary-500 pl-6 mb-10 leading-relaxed">
                         {post.excerpt}
                     </p>
 
-                    <div className="prose prose-lg prose-earth max-w-none">
+                    <div className="prose prose-lg max-w-none text-black [&_p]:text-black [&_h2]:text-black [&_figcaption]:text-black">
                         {/* 
                            SAFEGUARD: In a real "Enterprise" app, use a sanitizer library like 'dompurify' 
                            before rendering HTML from DB. For now, trusting Admin input.
