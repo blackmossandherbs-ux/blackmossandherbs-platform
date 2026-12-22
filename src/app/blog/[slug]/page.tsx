@@ -34,7 +34,7 @@ export default async function BlogPostPage({ params }: Props) {
     if (!post) notFound()
 
     return (
-        <article className="min-h-screen bg-earth-50 pb-20">
+        <article className="min-h-screen bg-earth-950 pb-20">
             {/* Hero Header */}
             <div className="relative h-[60vh] bg-earth-900 overflow-hidden">
                 {post.coverImage && (
@@ -78,12 +78,12 @@ export default async function BlogPostPage({ params }: Props) {
 
             {/* Content Body */}
             <div className="container max-w-3xl -mt-10 relative z-10">
-                <div className="card p-8 md:p-12 bg-white shadow-xl">
-                    <p className="text-xl font-serif text-black italic border-l-4 border-secondary-500 pl-6 mb-10 leading-relaxed">
+                <div className="card p-8 md:p-12 bg-earth-950 shadow-xl border border-earth-800">
+                    <p className="text-xl font-serif text-white italic border-l-4 border-secondary-500 pl-6 mb-10 leading-relaxed">
                         {post.excerpt}
                     </p>
 
-                    <div className="prose prose-lg max-w-none text-black [&_p]:text-black [&_h2]:text-black [&_figcaption]:text-black">
+                    <div className="prose prose-lg max-w-none text-white [&_p]:text-white [&_h2]:text-white [&_figcaption]:text-earth-300">
                         {/* 
                            SAFEGUARD: In a real "Enterprise" app, use a sanitizer library like 'dompurify' 
                            before rendering HTML from DB. For now, trusting Admin input.
@@ -105,19 +105,19 @@ export default async function BlogPostPage({ params }: Props) {
                         })}
                     </div>
 
-                    <hr className="my-12 border-earth-200" />
+                    <hr className="my-12 border-earth-800" />
 
                     <div className="flex justify-between items-center">
                         <div className="flex items-center gap-3">
-                            <div className="w-12 h-12 bg-earth-200 rounded-full flex items-center justify-center">
-                                <User className="text-earth-600" />
+                            <div className="w-12 h-12 bg-earth-800 rounded-full flex items-center justify-center">
+                                <User className="text-earth-300" />
                             </div>
                             <div>
-                                <div className="font-bold text-earth-900">Authored by The Council</div>
-                                <div className="text-sm text-earth-500">Verified Botanical Research</div>
+                                <div className="font-bold text-white">Authored by The Council</div>
+                                <div className="text-sm text-earth-300">Verified Botanical Research</div>
                             </div>
                         </div>
-                        <button className="flex items-center gap-2 text-earth-600 hover:text-primary-600 transition-colors">
+                        <button className="flex items-center gap-2 text-earth-300 hover:text-white transition-colors">
                             <Share2 className="w-4 h-4" /> Share
                         </button>
                     </div>
