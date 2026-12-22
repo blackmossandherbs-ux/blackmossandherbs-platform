@@ -242,7 +242,7 @@ export default async function HomePage() {
 
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
                         {latestBlogs.length > 0 ? latestBlogs.map((post) => (
-                            <Link key={post.id} href={`/wisdom/blogs/${post.slug}`} className="group block">
+                            <Link key={post.id} href={`/blog/${post.slug}`} className="group block">
                                 <article className="premium-card h-full bg-earth-950/50 border-earth-800 group-hover:border-primary-500/30 transition-all duration-700 overflow-hidden relative">
                                     <div className="aspect-video overflow-hidden relative">
                                         <Image

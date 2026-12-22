@@ -98,7 +98,7 @@ export default async function WisdomPage() {
 
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
                             {latestBlogs.map((post) => (
-                                <Link key={post.id} href={`/wisdom/blogs/${post.slug}`} className="group">
+                                <Link key={post.id} href={`/blog/${post.slug}`} className="group">
                                     <article className="glass-premium p-8 rounded-[2.5rem] border-stone-800 group-hover:border-amber-500/20 transition-all duration-700 h-full flex flex-col">
                                         <div className="aspect-square rounded-2xl overflow-hidden mb-8 relative">
                                             <Image src={post.coverImage || "/images/wisdom/alkaline-diet.png"} fill sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw" className="object-cover opacity-40 group-hover:opacity-80 transition-all duration-[2s] group-hover:scale-110" alt={post.title} />
