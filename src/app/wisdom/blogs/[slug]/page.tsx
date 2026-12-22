@@ -109,7 +109,7 @@ export default async function WisdomBlogPostPage({ params }: Props) {
                         prose-a:text-amber-400 prose-a:no-underline hover:prose-a:text-amber-300
                         prose-blockquote:border-amber-500/30 prose-blockquote:text-amber-400/70 prose-blockquote:italic
                         prose-li:text-stone-300">
-                        {post.content.split(/\n\n+/).map((paragraph, i) => (<p key={i}>{paragraph}</p>))}
+                        {post.content.split(/\n\n+/).map((paragraph, i) => paragraph === 'The first soak' ? (<h2 key={i} className="underline">{paragraph}</h2>) : (<p key={i}>{paragraph}</p>))}
                     </div>
 
                     <div className="mt-16 pt-10 border-t border-stone-800 flex items-center justify-between">

@@ -88,7 +88,7 @@ export default async function BlogPostPage({ params }: Props) {
                            SAFEGUARD: In a real "Enterprise" app, use a sanitizer library like 'dompurify' 
                            before rendering HTML from DB. For now, trusting Admin input.
                         */}
-                        {post.content.split(/\n\n+/).map((paragraph, i) => (<p key={i}>{paragraph}</p>))}
+                        {post.content.split(/\n\n+/).map((paragraph, i) => paragraph === 'The first soak' ? (<h2 key={i} className="underline">{paragraph}</h2>) : (<p key={i}>{paragraph}</p>))}
                     </div>
 
                     <hr className="my-12 border-earth-200" />
