@@ -34,7 +34,7 @@ const RAW_POSTS = [
             { "afterParagraphStartingWith": "Sea moss is a seaweed", "src": "/images/blog/sea-moss-purple-and-golden.jpg", "alt": "Purple and golden dry sea moss side by side", "caption": "Purple and golden dry sea moss." },
             { "afterParagraphStartingWith": "You'd have about 70 to 80 grams", "src": "/images/blog/sea-moss-on-scales.jpg", "alt": "Dry purple sea moss weighed on scales", "caption": "Weighing the dry sea moss." },
             { "afterParagraphStartingWith": "Basically the first soak", "src": "/images/blog/sea-moss-soaking-bowl.jpg", "alt": "Sea moss soaking in a bowl with lemons, limes and dry sea moss around it", "caption": "The soak, with lemons and limes ready." },
-            { "afterParagraphStartingWith": "Always try to use glass jars", "src": "/images/blog/sea-moss-golden-labels.jpg", "alt": "Golden dry sea moss on Raw Golden labels", "caption": "Dry Raw Golden sea moss, before soaking." }
+            { "afterParagraphStartingWith": "Always try to use glass jars", "src": "/images/blog/sea-moss-jars-mug.jpg", "alt": "Jars of fresh sea moss gel with a Black Moss and Herbs mug", "caption": "Fresh sea moss gel, jarred and ready for the fridge." }
         ],
         "category": "Sea Moss",
         "tags": [
